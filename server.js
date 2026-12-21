@@ -502,10 +502,10 @@ const routes = {
   },
   "GET /api/housing": () => housingPlan,
   "GET /api/housing/calculate": (p) => calculateHousing({ price: Number(p.get("price") ?? NaN), downPaymentPercent: Number(p.get("dp") ?? NaN), annualRatePercent: Number(p.get("rate") ?? NaN), years: Number(p.get("years") ?? NaN), income: Number(p.get("income") ?? NaN) }),
-  "GET /api/events": async (p) => {
+  "GET /api/events": async (p, _body, { privateAccess }) => {
     const id = p.get("id");
     if (!id) return { items: listEvents() };
-    const item = getEvent(id, await readEvidenceAsync());
+    const item = getEvent(id, privateAccess ? await readEvidenceAsync() : []);
     if (!item) throw Object.assign(new Error("Peristiwa tidak ditemukan"), { status: 404 });
     return { item };
   },
@@ -680,7 +680,7 @@ export async function handleRequest(req, res) {
   try {
     let data;
     if (!privateAccess && req.method === 'GET' && url.pathname === '/api/citizen-evidence') data = {items:[],anonymous:true};
-    else data = await handler(url.searchParams, body, { writable });
+    else data = await handler(url.searchParams, body, { writable, privateAccess });
     if (!privateAccess && url.pathname === '/api/citizen-evidence' && req.method === 'POST') data = {items:[],anonymous:true};
     if (!privateAccess) data = publicData(data);
     const json = Buffer.from(JSON.stringify(data));
