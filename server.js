@@ -429,7 +429,7 @@ const scheduler = createScheduler([
  {name:'acuan-komoditas', interval:86400000, fn:()=>refreshedGovernmentCommodities()},
  {name:'radar', interval:3600000, fn:()=>scheduleRadar()},
 ], {stateFile:storageDriver() === 'file' ? path.resolve('.cache/scheduler-status.json') : undefined});
-const routes = {
+export const routes = {
   "GET /api/freshness": async () => ({items:storageDriver() === 'mongo' ? (await (await sharedMongoStorage()).get('scheduler_status','snapshot')) || scheduler.snapshot() : scheduler.snapshot(),note:"lastRun adalah waktu mulai tugas; oldestSource adalah cache tertua yang dipakai. Tanggal pengamatan sumber dapat lebih lama."}),
   "GET /api/issue-radar": () => issueRadar.get(),
   "POST /api/issue-radar/refresh": () => issueRadar.refresh(),
