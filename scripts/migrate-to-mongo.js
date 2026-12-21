@@ -40,12 +40,12 @@ if (Array.isArray(evidence)) {
   } else { count += evidence.length; console.log(`Bukti warga: ${evidence.length} dokumen akan disegel sebelum migrasi.`); }
 }
 for (const [file,collection,id] of files) { const value=await read(file); if(value!==null)add(collection,id,value); }
-for(const [file,collection] of [['data/news-index.json','news_index'],['.cache/stock-observed.json','stock_observations']]) {
+for(const [file,collection] of [['.cache/stock-observed.json','stock_observations']]) {
   const value=await read(file);
   if(value!==null) { if(!value || typeof value!=='object' || Array.isArray(value)) invalid++; else for(const [id,item] of Object.entries(value)) add(collection,id,item); }
 }
-// Radar dan cache sosial lama dikecualikan: skemanya belum menjamin agregasi aman.
-for(const [directory,collection,pattern] of [['.cache/news-items','news_items',/^[a-f0-9]{20}\.json$/],['.cache/food-history','food_history',/^[a-f0-9]{64}\.json$/],['.cache/idx-history','idx_history',/^[A-Z0-9]{1,12}\.json$/]]) {
+// Radar, sosial dan berita lama dikecualikan: isinya belum divalidasi untuk publikasi.
+for(const [directory,collection,pattern] of [['.cache/food-history','food_history',/^[a-f0-9]{64}\.json$/],['.cache/idx-history','idx_history',/^[A-Z0-9]{1,12}\.json$/]]) {
   let names=[]; try {names=await readdir(directory)} catch(error){if(error.code!=='ENOENT')invalid++}
   for(const name of names.filter(name=>pattern.test(name))) {
     const value=await read(path.join(directory,name)); if(value===null)continue;
@@ -54,7 +54,7 @@ for(const [directory,collection,pattern] of [['.cache/news-items','news_items',/
   }
 }
 console.log(`${mode}: ${present} berkas terbaca, ${count} dokumen siap di-upsert, ${invalid} sumber atau ID tidak valid.`);
-console.log('Cache radar dan sosial historis dikecualikan selama audit privasi.');
+console.log('Cache radar, sosial dan berita historis dikecualikan selama audit privasi.');
 if(invalid) { console.error('Dibatalkan sebelum koneksi atau penulisan.'); process.exitCode=1; }
 else if(mode==='dry-run') console.log('Tidak ada koneksi atau penulisan. Tidak ada data yang diubah.');
 else {
