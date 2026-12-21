@@ -12,13 +12,24 @@ test('agregat memerlukan lima aktor berbeda dalam setiap sel', () => {
   assert.equal(result.items[0].count, '≥5');
   assert.equal(result.items[0].uniqueActors, '≥5');
   assert.equal(publicData(result).items[0].uniqueActors, '≥5');
-  assert.equal(publicData({items:[{count:100,uniqueActors:5}]}).items[0].count, undefined);
+  assert.deepEqual(publicData({items:[{count:100,uniqueActors:5}]}).items, []);
 });
 
 test('teks, nama bidang dan kutipan bebas dibuang rekursif', () => {
   const result = publicData({items:[{text:'Harga kata warga',title:'kutipan rahasia',actorId:actor(1),nested:{message:'kutipan rahasia'},value:1}], '@akun': 'rahasia'});
   assert.deepEqual(result, {items:[{value:1}]});
   assert.doesNotMatch(JSON.stringify(result), /kutipan|akun|actorId/);
+});
+
+test('label publik hanya cocok persis dengan daftar literal pada tiga bidang', () => {
+  const output = publicData({items:[
+    {label:'BI-Rate', name:'IHSG', title:'USD/IDR'},
+    {label:'BI-Rate @warga', name:'kutipan rahasia', title:'https://threads.net/post/1'},
+    {label:['BI-Rate'], name:2026, title:true},
+    {label:'2026-12-21', name:'beras', title:'ok'},
+    {text:'BI-Rate'},
+  ]});
+  assert.deepEqual(output, {items:[{label:'BI-Rate', name:'IHSG', title:'USD/IDR'}]});
 });
 
 test('tautan hanya HTTPS dan host tepercaya tepat', () => {
@@ -31,8 +42,8 @@ test('tautan hanya HTTPS dan host tepercaya tepat', () => {
     {url:'https://www.bi.go.id/threads.net/post'},
   ]});
   assert.equal(result.items[0].url,'https://www.bi.go.id/');
-  for (const item of result.items.slice(1, 4)) assert.equal(item.url,undefined);
-  for (const item of result.items.slice(4)) assert.equal(item.url,'https://www.bi.go.id/');
+  assert.equal(result.items.length, 3);
+  for (const item of result.items) assert.equal(item.url,'https://www.bi.go.id/');
 });
 
 test('waktu dibulatkan dan hitungan tetap walau jumlah aktor bertambah', () => {
@@ -40,4 +51,10 @@ test('waktu dibulatkan dan hitungan tetap walau jumlah aktor bertambah', () => {
   const before = aggregateEvidence([row(1),row(2),row(3),row(4),row(5)]);
   const after = aggregateEvidence([row(1),row(2),row(3),row(4),row(5),row(6)]);
   assert.deepEqual(publicData(before),publicData(after));
+});
+
+test('objek privat kosong tidak menyisakan jumlah baris dan epoch dibulatkan', () => {
+  const output = publicData({items:[{text:'satu'}, {text:'dua'}], timestamp:1797811200000});
+  assert.deepEqual(output.items, []);
+  assert.match(output.timestamp, /^\d{4}-\d{2}-\d{2}$/);
 });

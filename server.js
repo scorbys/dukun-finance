@@ -4,7 +4,7 @@ import { createScheduler } from "./lib/scheduler.js";
 import { refreshedGovernmentCommodities } from "./lib/government-commodities.js";
 import { civicMonitor } from "./lib/civic-monitor.js";
 import { canWrite, mutatingMethod } from "./lib/access.js";
-import { aggregateEvidence, publicData } from "./lib/privacy.js";
+import { publicData } from "./lib/privacy.js";
 import { timingSafeEqual } from "node:crypto";
 import {storageDriver, sharedMongoStorage} from "./lib/storage/index.js";
 import { listCivicIncidents } from "./lib/civic-incidents.js";
@@ -649,7 +649,7 @@ export async function handleRequest(req, res) {
   if (!local && url.pathname === '/api/watched-accounts') return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));
   // Statistik sosial dan radar dapat mengungkap kelompok kecil melalui selisih.
   // Tahan respons jarak jauh sampai agregasi berbasis aktor dan asal data tersedia.
-  if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
+  if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto', '/api/news/search', '/api/news/item', '/api/news/framing-text', '/api/news/market-events', '/api/news/market-study'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
     return res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Layanan sementara tidak tersedia selama pembaruan privasi.'}));
   }
   if (url.pathname === '/api/cron' && req.method === 'GET') {
@@ -679,9 +679,9 @@ export async function handleRequest(req, res) {
   }
   try {
     let data;
-    if (!privateAccess && req.method === 'GET' && url.pathname === '/api/citizen-evidence') data = aggregateEvidence(await readEvidenceAsync());
+    if (!privateAccess && req.method === 'GET' && url.pathname === '/api/citizen-evidence') data = {items:[],anonymous:true};
     else data = await handler(url.searchParams, body, { writable });
-    if (!privateAccess && url.pathname === '/api/citizen-evidence' && req.method === 'POST') data = aggregateEvidence(data.items);
+    if (!privateAccess && url.pathname === '/api/citizen-evidence' && req.method === 'POST') data = {items:[],anonymous:true};
     if (!privateAccess) data = publicData(data);
     const json = Buffer.from(JSON.stringify(data));
     const acceptsGzip = /(?:^|,)\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?(?:,|$))[^,]+)?(?:,|$)/i.test(req.headers["accept-encoding"] || "");
