@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fetchPublicNews, sanitizePublicNews} from '../lib/public-news-snapshot.js';
+import {fetchPublicNews, sanitizePublicNews, PUBLIC_NEWS_FEEDS} from '../lib/public-news-snapshot.js';
 
 const rss = body => `<rss><channel>${body}</channel></rss>`;
 const item = (title,link,date='Mon, 21 Dec 2026 10:15:00 GMT',extra='') => `<item><title>${title}</title><link>${link}</link><pubDate>${date}</pubDate>${extra}</item>`;
@@ -13,7 +13,7 @@ test('snapshot hanya berasal dari RSS tetap dan berisi empat field', async () =>
     if (url !== 'https://rss.tempo.co/bisnis') return new Response('',{status:503});
     return feed(rss(item('Pasar saham menguat','https://bisnis.tempo.co/read/123/berita','Mon, 21 Dec 2026 10:15:00 GMT','<description>kutipan warga sintetis @warga_sintetis</description>')));
   }});
-  assert.equal(calls.length,5);
+  assert.equal(calls.length,PUBLIC_NEWS_FEEDS.length);
   assert.ok(calls.every(call => call.options.redirect === 'error' && call.options.signal));
   assert.deepEqual(result.items,[{title:'Pasar saham menguat',link:'https://bisnis.tempo.co/read/123/berita',publishedAt:Date.UTC(2026,11,21),source:'Tempo'}]);
   assert.doesNotMatch(JSON.stringify(result),/kutipan warga sintetis|@warga_sintetis|description/);
@@ -42,4 +42,16 @@ test('menolak respons terlalu besar dan redirect serta tidak memakai arsip', asy
 test('batas waktu membatalkan pengambilan sumber', async () => {
   await assert.rejects(fetchPublicNews({timeoutMs:15,fetchImpl:(_url,{signal}) => new Promise((resolve,reject) => signal.addEventListener('abort',() => reject(new Error('abort')),{once:true}))}),/tidak tersedia/);
   await assert.rejects(fetchPublicNews({timeoutMs:15,fetchImpl:async () => new Response(new ReadableStream({pull() { return new Promise(() => {}); }}))}),/tidak tersedia/);
+});
+
+test('penerbit baru tetap dibatasi domain artikel aslinya', () => {
+  const at = Date.UTC(2026,11,21);
+  const items = [
+    {source:'ANTARA',title:'Kondisi ekonomi nasional',link:'https://www.antaranews.com/berita/123/ekonomi',publishedAt:at},
+    {source:'Project Multatuli',title:'Ekonomi dan warga',link:'https://projectmultatuli.org/ekonomi/',publishedAt:at},
+    {source:'detik.com',title:'Ekonomi Indonesia',link:'https://news.detik.com/berita/d-123/topik',publishedAt:at},
+    {source:'Republika',title:'Ekonomi nasional',link:'https://ekonomi.republika.co.id/berita/123',publishedAt:at},
+  ];
+  assert.equal(sanitizePublicNews({items}).items.length,4);
+  assert.equal(sanitizePublicNews({items:[{...items[0],link:'https://news.google.com/articles/123'}]}).items.length,0);
 });
