@@ -28,11 +28,10 @@ test('bukti tersegel, dibuka hanya dengan kunci privat, dan kedaluwarsa', () => 
 test('agregat dan log tidak mengungkap identitas sintetis',()=>{
   const sealed=sealEvidence(row,options);
   const summary=aggregateEvidence([sealed,sealed]);
-  assert.equal(summary.items[0].count,'<5');
-  assert.equal(summary.items[0].uniqueActors,'<5');
+  assert.deepEqual(summary.items,[]);
   const five=Array.from({length:5},(_,i)=>({...sealed,actorId:i.toString(16).padStart(16,'0')}));
-  assert.equal(aggregateEvidence(five).items[0].count,5);
-  assert.equal(aggregateEvidence(five).items[0].uniqueActors,5);
+  assert.equal(aggregateEvidence(five).items[0].count,'≥5');
+  assert.equal(aggregateEvidence(five).items[0].uniqueActors,'≥5');
   assert.equal(JSON.stringify(aggregateEvidence(five)).includes('actorId'),false);
   const image=sealEvidence({...row,image:{filename:'private.jpg',exif:'private metadata'}},options);
   assert.equal(Object.hasOwn(openEvidence(image,{privateKey,now:1}),'image'),false);

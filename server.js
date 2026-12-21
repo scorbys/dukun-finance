@@ -692,7 +692,7 @@ export async function handleRequest(req, res) {
   } catch (err) {
     console.error(`[${url.pathname}] permintaan gagal`);
     res.writeHead(err.status || 502, { "Content-Type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ error: err.status && err.status < 500 ? err.message : 'Permintaan tidak dapat diproses', ...(err.validIds ? { validIds: err.validIds } : {}) }));
+    res.end(JSON.stringify(privateAccess ? { error: err.status && err.status < 500 ? err.message : 'Permintaan tidak dapat diproses', ...(err.validIds ? { validIds: err.validIds } : {}) } : { error: 'Permintaan tidak dapat diproses' }));
   }
 }
 
