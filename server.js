@@ -739,6 +739,11 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
     } catch { /* Cache tidak tersedia, tidak memanggil sumber saat GET. */ }
     return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
   }
+  // Di Vercel, rute yang belum memiliki snapshot tidak boleh memicu fetch,
+  // analisis, atau penulisan saat dikunjungi. Aktifkan setelah skema siap.
+  if (process.env.VERCEL && req.method === 'GET' && url.pathname !== '/api/citizen-evidence' && url.pathname.startsWith('/api/') && routes[`GET ${url.pathname}`]) {
+    return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
+  }
   if (mutatingMethod(req.method) && !writable && !(req.method === 'POST' && url.pathname === '/api/chat')) return res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ error: 'Mode baca-saja: hanya bisa menyimpan dari Mac utama.' }));
   const handler = routes[`${req.method} ${url.pathname}`];
   if (!handler && url.pathname.startsWith('/api/')) return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));

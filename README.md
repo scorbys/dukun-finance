@@ -144,7 +144,7 @@ Vercel Hobby mendukung satu dispatcher harian (`GET /api/cron`, bearer `CRON_SEC
 
 Penulisan migrasi saat ini dibatasi ke database uji. Sumber historis dan seluruh keluaran sosial masih memerlukan audit privasi sebelum aplikasi atau data dipublikasikan.
 
-Skenario dan rapor proyeksi daring mengambil snapshot dari dua berkas publik yang dikurasi; cron harus menyiapkannya lebih dahulu. Perubahan isi kedua berkas memerlukan audit dan pembaruan digest sebelum dapat diterbitkan. Snapshot makro dan saham juga dibaca dari Mongo dengan cache CDN. Jalur lain belum seluruhnya dipindahkan ke snapshot: beberapa masih dapat menghitung atau mengambil data saat diminta, dan jalur berita serta sosial yang belum lulus audit tetap tidak tersedia secara daring. Modul dispatcher adaptif belum terhubung; konfigurasi masih memakai cron harian, bukan jadwal 15 menit.
+Skenario dan rapor proyeksi daring mengambil snapshot dari dua berkas publik yang dikurasi; cron harus menyiapkannya lebih dahulu. Perubahan isi kedua berkas memerlukan audit dan pembaruan digest sebelum dapat diterbitkan. Snapshot makro dan saham juga dibaca dari Mongo dengan cache CDN. Pada Vercel, GET untuk fitur yang belum dipindahkan ke snapshot sementara menjawab 503 agar kunjungan tidak menjalankan pengambilan data atau analisis; banyak panel karena itu belum siap digunakan daring. Jalur berita serta sosial yang belum lulus audit juga tetap tidak tersedia. Modul dispatcher adaptif belum terhubung; konfigurasi masih memakai cron harian, bukan jadwal 15 menit.
 
 ## Struktur
 
