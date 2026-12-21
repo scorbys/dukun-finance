@@ -647,6 +647,11 @@ export async function handleRequest(req, res) {
   const writable = matched || (local && !configured);
   const privateAccess = local;
   if (!local && url.pathname === '/api/watched-accounts') return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));
+  // Statistik sosial dan radar dapat mengungkap kelompok kecil melalui selisih.
+  // Tahan respons jarak jauh sampai agregasi berbasis aktor dan asal data tersedia.
+  if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
+    return res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Layanan sementara tidak tersedia selama pembaruan privasi.'}));
+  }
   if (url.pathname === '/api/cron' && req.method === 'GET') {
     const expected = String(process.env.CRON_SECRET || ''), received = String(req.headers.authorization || '').replace(/^Bearer /, '');
     if (!expected || Buffer.byteLength(expected) !== Buffer.byteLength(received) || !timingSafeEqual(Buffer.from(expected),Buffer.from(received))) return res.writeHead(401, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Tidak diizinkan'}));
