@@ -61,6 +61,14 @@ test('abort stops hanging fetch and hanging response body', async () => {
   await assert.rejects(pendingRead, { name: 'AbortError' });
 });
 
+test('Bapanas deadline aborts a hung source and cannot exceed eight seconds', async () => {
+  const keepAlive = setTimeout(() => {}, 1000);
+  try {
+    await assert.rejects(loadNationalFood({ timeoutMs: 15, fetchImpl: () => new Promise(() => {}) }), { name: 'TimeoutError' });
+    await assert.rejects(loadNationalFood({ timeoutMs: 8001 }), /Batas waktu/);
+  } finally { clearTimeout(keepAlive); }
+});
+
 test('invalid prices and dates cannot produce misleading changes', () => {
   const result = sanitizePublicFood({ items: [{ ...sample(), today: 10000, yesterday: 1, yesterdayDate: '2026-02-30', trend7d: { date: '2026-02-30', changePct: 5 } }], generatedAt: 1 });
   assert.equal(result.items[0].changePct, null);

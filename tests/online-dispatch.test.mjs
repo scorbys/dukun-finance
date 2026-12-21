@@ -17,7 +17,7 @@ test('dispatcher menerbitkan data siap saji dan menolak query di luar cakupan na
   const news = {items:[{source:'ANTARA',title:'Ekonomi nasional',link:'https://www.antaranews.com/berita/123',publishedAt:now,quote:'kutipan warga sintetis'}]};
   const dispatch = createOnlineDispatcher(storage,{retention:async()=>0,news:async()=>news,crypto:async()=>crypto,food:async()=>food,curated:async()=>{throw new Error('skip')}});
   const result = await dispatch();
-  assert.deepEqual(result.completed,['retensi','kripto','berita','pangan']);
+  assert.deepEqual(result.completed,['retensi','pangan','kripto','berita']);
   for (const route of ['/api/news','/api/crypto/markets','/api/crypto/bubbles','/api/futures/tickers','/api/pangan']) {
     const snapshot = await readOnlineSnapshot(storage,route);
     assert.ok(snapshot,route); assert.match(snapshot.cacheControl,/s-maxage=/); assert.doesNotMatch(JSON.stringify(snapshot),/kutipan warga/);
@@ -26,5 +26,22 @@ test('dispatcher menerbitkan data siap saji dan menolak query di luar cakupan na
   assert.equal(await readOnlineSnapshot(storage,'/api/pangan',new URLSearchParams('province=31')),null);
   assert.equal(await readOnlineSnapshot(storage,'/api/news',new URLSearchParams('q=anything')),null);
   assert.equal(await readOnlineSnapshot(storage,'/api/news',new URLSearchParams(),now+90000000),null);
+  const oldFood = await readOnlineSnapshot(storage,'/api/pangan',new URLSearchParams(),now+7*86400000);
+  assert.equal(oldFood.data.generatedAt,now);
+  assert.match(oldFood.cacheControl,/s-maxage=300/);
   assert.deepEqual((await dispatch()).completed,[]);
+});
+
+test('kegagalan pangan mempertahankan snapshot lama dan tidak langsung mencoba ulang', async () => {
+  const storage = memory(), now = Date.now();
+  const food = {generatedAt:now-7*86400000,items:[{id:'1',name:'Beras Premium',unit:'Rp/kg',today:10000,reportedToday:true}]};
+  await storage.update('scheduler_status','dispatcher_v1',() => ({snapshots:{pangan:{value:food,savedAt:now-7*86400000}},jobs:{retensi:{lastRun:now},kripto:{lastRun:now},berita:{lastRun:now},kurasi:{lastRun:now}}}));
+  let attempts = 0;
+  const dispatch = createOnlineDispatcher(storage,{food:async()=>{attempts++; throw new Error('timeout');}});
+  assert.deepEqual((await dispatch()).failed,['pangan']);
+  const snapshot = await readOnlineSnapshot(storage,'/api/pangan');
+  assert.equal(snapshot.data.generatedAt,food.generatedAt);
+  assert.equal(snapshot.data.items[0].today,10000);
+  await dispatch();
+  assert.equal(attempts,1);
 });

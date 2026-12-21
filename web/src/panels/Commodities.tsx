@@ -96,6 +96,7 @@ export default function Commodities({ mode = "all" }: { mode?: "all" | "food" | 
   const food = useData<{
     items: FoodItem[];
     impact: { note: string; averageChangePct: number | null };
+    generatedAt?: number;
   }>(`/api/pangan?${new URLSearchParams({ province, city, level })}`);
   const fair = useData<{ note: string; items: { name: string; market: number | null; unit: string | null; date: string | null; status: string; reason?: string; low?: number; high?: number; differencePct?: number; samples?: number; lagMonths?: string; trainingStart?: string | null; trainingEnd?: string | null; localSource?: string; backtest?: { hits: number; tested: number; required: number; coveragePct: number | null; status: string }; globalMonth?: string | null; globalUsdKg?: number | null; globalSource?: string | null; forexSource?: string }[] }>(mode === "food" ? "/api/pangan/fair" : "", 300_000);
   const regional = useData<{ items: { id: string; name: string; price: number; date: string; changePct: number | null; markets: number | null; source: string; url: string }[] }>(mode === "food" ? "/api/pangan/regional" : "", 300_000);
@@ -106,6 +107,7 @@ export default function Commodities({ mode = "all" }: { mode?: "all" | "food" | 
   const soy = fair.data?.items.find(item => item.name === "Kedelai impor");
   const usd = rates.data?.rates.find(item => item.pair === "USDIDR");
   const localSoy = food.data?.items.find(item => /kedelai.*impor/i.test(item.name));
+  const snapshotDate = food.data?.generatedAt ? new Date(food.data.generatedAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }) : null;
   const selected =
     commodity || (food.data?.items.length ? String(food.data.items[0].id) : "");
   const comparison = useData<{
@@ -137,7 +139,7 @@ export default function Commodities({ mode = "all" }: { mode?: "all" | "food" | 
         ? (b.changePct ?? -Infinity) - (a.changePct ?? -Infinity)
         : a.name.localeCompare(b.name),
   );
-  const dates = [...new Set(items.filter(item => !item.unavailableSource && !item.regional).map(item => item.latestDate || (item.reportedToday ? "hari ini" : item.yesterdayDate)).filter(Boolean))];
+  const dates = [...new Set(items.filter(item => !item.unavailableSource && !item.regional).map(item => item.latestDate || (item.reportedToday ? snapshotDate || "hari ini" : item.yesterdayDate)).filter(Boolean))];
   const headerDate = dates.length === 1 ? (dates[0] === "hari ini" ? "hari ini" : (() => { const raw = dates[0] as string; const match = /^(\d{2})-(\d{2})-(\d{4})$/.exec(raw); const iso = match ? `${match[3]}-${match[2]}-${match[1]}` : raw; const d = new Date(`${iso}T00:00:00`); return Number.isNaN(d.getTime()) ? raw : d.toLocaleDateString("id-ID", { day: "numeric", month: "short" }); })()) : null;
   const globalItems = (global.data || [])
     .filter((item) =>
@@ -160,6 +162,7 @@ export default function Commodities({ mode = "all" }: { mode?: "all" | "food" | 
         </div>
       </Card>}
       {mode !== "global" && <Card freshness="pangan" title="Harga bahan pokok">
+        {snapshotDate && <p className={muted}>Data per {snapshotDate}.</p>}
         <div className="mb-2 flex items-center gap-1 overflow-x-auto pb-1">
           <FieldSelect
             compact
@@ -222,7 +225,7 @@ export default function Commodities({ mode = "all" }: { mode?: "all" | "food" | 
         {food.data && (
           <div className="mb-2 flex flex-wrap items-center gap-x-3 rounded border border-[var(--line-hair)] bg-[var(--bg-surface)] px-3 py-1 text-xs">
             <strong>Dampak ke inflasi</strong>
-            <p>{food.data.impact.note}</p>
+            <p>{snapshotDate ? food.data.impact.note.replaceAll("hari ini", `per ${snapshotDate}`) : food.data.impact.note}</p>
             {food.data.impact.averageChangePct != null && <p className="mt-1"><Change value={food.data.impact.averageChangePct} /> rata-rata per hari</p>}
           </div>
         )}
@@ -302,7 +305,7 @@ export default function Commodities({ mode = "all" }: { mode?: "all" | "food" | 
                     <tr><th colSpan={3} className="bg-[var(--bg-raised)] px-2 !py-1 text-left text-xs">{group}</th></tr>
                     {groupItems.map(item => {
                       const latest = item.latestPrice ?? item.today ?? item.yesterday;
-                      const date = item.latestDate ? fmtDate(item.latestDate) : (item.reportedToday ? "hari ini" : item.yesterdayDate || "tanggal tidak tersedia");
+                      const date = item.latestDate ? fmtDate(item.latestDate) : (item.reportedToday ? snapshotDate || "hari ini" : item.yesterdayDate || "tanggal tidak tersedia");
                       const source = item.regional ? `SIMPASAR Cianjur · harga daerah, bukan nasional · ${fmtDate(item.regional.date)} · ${item.regional.markets ?? "—"} pasar` : item.unavailableSource || `Badan Pangan Nasional · ${province ? "wilayah terpilih" : "nasional"} · ${item.unit}`;
                       return <ListRow key={item.id} value={latest} title={`${item.name}: ${latest == null ? "harga belum tersedia" : `${num(latest)} ${item.unit}, ${date}`}`} onOpen={item.unavailableSource ? undefined : () => { window.location.href = item.regional ? `/pangan/${encodeURIComponent(item.regional.id)}?source=cianjur` : `/pangan/${encodeURIComponent(item.id)}${province ? `?province=${encodeURIComponent(province)}` : ""}`; }}>
                         <td className="border-b border-[var(--line-hair)] !py-[7px] pr-2"><span>{/terigu/i.test(item.name) ? `${item.name} (gandum)` : item.name}</span>{" "}<Tooltip><TooltipTrigger asChild><span tabIndex={0} className={item.regional ? "rounded border border-sky-500/50 bg-sky-500/10 px-1 text-[10px] text-sky-500" : "rounded border border-[var(--line-hair)] px-1 text-[10px] text-[var(--text-muted)]"}>{item.regional ? "Cianjur" : item.unavailableSource ? "Sumber" : "BPN"}</span></TooltipTrigger><TooltipContent>{source}</TooltipContent></Tooltip>{/kedelai.*impor/i.test(item.name) && <> {" "}<a className="text-[var(--accent)] underline" href="#kalkulasi-kedelai" onClick={event => event.stopPropagation()}>Kalkulasi HAP</a></>}</td>
@@ -324,7 +327,7 @@ export default function Commodities({ mode = "all" }: { mode?: "all" | "food" | 
           <span>Dunia: {soy?.globalUsdKg != null ? `${num(soy.globalUsdKg, 3)} USD/kg · ${fmtDate(soy.globalMonth ? `${soy.globalMonth}-01` : null)} · World Bank Pink Sheet` : "Belum tersedia"}</span>
           <span>USD/IDR: {usd ? `${num(usd.rate)} · ${fmtDate(usd.date)} · ${usd.source}` : "Belum tersedia"}</span>
           <span>Indikasi bahan baku: {soy?.globalUsdKg != null && usd ? `Rp${num(soy.globalUsdKg * usd.rate)}/kg` : "Belum tersedia"}</span>
-          <span>Badan Pangan: {localSoy && (localSoy.today ?? localSoy.yesterday) != null ? `Rp${num(localSoy.today ?? localSoy.yesterday)}/kg · ${localSoy.reportedToday ? "hari ini" : fmtDate(localSoy.yesterdayDate)}` : "Belum tersedia"}</span>
+          <span>Badan Pangan: {localSoy && (localSoy.today ?? localSoy.yesterday) != null ? `Rp${num(localSoy.today ?? localSoy.yesterday)}/kg · ${localSoy.reportedToday ? snapshotDate || "hari ini" : fmtDate(localSoy.yesterdayDate)}` : "Belum tersedia"}</span>
           <span>HAP acuan konsumen impor: <a href="https://jdih.badanpangan.go.id/uploads/Legal/Lampiran/66fa53bbf20dab3dbaa1e148.pdf" target="_blank" rel="noreferrer">Rp12.000/kg · Perbadan 12/2024</a></span>
         </div><p className={`${label} mt-2`}>Harga dunia bulanan dikalikan kurs terkini sebagai indikasi, bukan harga impor mendarat; belum mencakup biaya, mutu, jeda, atau margin. HAP adalah harga acuan, bukan label HET.</p>
       </Card></div>}
