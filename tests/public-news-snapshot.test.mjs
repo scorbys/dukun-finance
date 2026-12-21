@@ -44,6 +44,14 @@ test('batas waktu membatalkan pengambilan sumber', async () => {
   await assert.rejects(fetchPublicNews({timeoutMs:15,fetchImpl:async () => new Response(new ReadableStream({pull() { return new Promise(() => {}); }}))}),/tidak tersedia/);
 });
 
+test('feed yang berhasil tetap dipakai jika penerbit lain melewati batas waktu', async () => {
+  const result = await fetchPublicNews({timeoutMs:15,fetchImpl:(url) => url.includes('antaranews.com')
+    ? Promise.resolve(feed(rss(item('Pasar nasional','https://www.antaranews.com/berita/123'))))
+    : new Promise(() => {})});
+  assert.equal(result.items.length,1);
+  assert.equal(result.items[0].source,'ANTARA');
+});
+
 test('penerbit baru tetap dibatasi domain artikel aslinya', () => {
   const at = Date.UTC(2026,11,21);
   const items = [
@@ -65,4 +73,16 @@ test('sembilan sumber yang disetujui memakai tautan langsung dan nama penerbit',
   assert.deepEqual(new Set(result.items.map(row => row.source)),new Set(PUBLIC_NEWS_FEEDS.map(source => source.source)));
   assert.ok(result.items.every(row => Object.keys(row).sort().join(',') === 'link,publishedAt,source,title'));
   assert.ok(result.items.some(row => row.source === 'detikcom' && row.link.startsWith('https://news.detik.com/')));
+});
+
+test('BBC membuang parameter pelacakan yang dikenal dan hasil tidak didominasi satu penerbit', () => {
+  const at = Date.UTC(2026,11,21);
+  const rows = Array.from({length:30},(_,i)=>({source:'ANTARA',title:'Berita ekonomi',link:`https://www.antaranews.com/berita/${i}`,publishedAt:at}));
+  rows.push({source:'BBC Indonesia',title:'Kabar ekonomi',link:'https://www.bbc.com/indonesia/articles/123?at_medium=RSS&at_campaign=rss',publishedAt:at});
+  rows.push({source:'BBC Indonesia',title:'Kabar lain',link:'https://www.bbc.com/indonesia/articles/456?next=https://x.com/a',publishedAt:at});
+  const items = sanitizePublicNews({items:rows}).items;
+  assert.equal(items.filter(item => item.source === 'ANTARA').length,11);
+  assert.equal(items.find(item => item.source === 'BBC Indonesia').link,'https://www.bbc.com/indonesia/articles/123');
+  assert.equal(items.length,12);
+  assert.deepEqual(sanitizePublicNews({items}),{items});
 });
