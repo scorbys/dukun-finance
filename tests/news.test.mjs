@@ -1,0 +1,13 @@
+import { strict as assert } from 'node:assert';
+import { assetAliases, categorize, matchesAsset } from '../lib/news.js';
+assert.deepEqual(assetAliases('btc'), ['bitcoin', 'btc']);
+assert.equal(matchesAsset({ title: 'Bitcoin melonjak' }, 'BTC'), true);
+assert.equal(matchesAsset({ title: 'Saham BBCA dan BCA menguat' }, 'BBCA'), true);
+assert.equal(matchesAsset({ title: 'Menteri bicara tentang kabinet' }, 'BTC'), false);
+assert.equal(matchesAsset({ title: 'Karbon melesat' }, 'ARB'), false);
+assert.equal(matchesAsset({ title: 'Harga beras naik menurut Bulog' }, 'beras'), true);
+assert.equal(categorize({ title: 'Bitcoin dan ETF kripto naik' }), 'Kripto');
+assert.equal(categorize({ title: 'Harga emas dan beras' }), 'Komoditas & Pangan');
+assert.equal(categorize({ title: 'Pemerintah menetapkan kebijakan pajak' }), 'Ekonomi rumah tangga');
+assert.equal(categorize({ title: 'The Fed mengumumkan kebijakan suku bunga' }), 'Global');
+console.log('PASS news alias and category checks');

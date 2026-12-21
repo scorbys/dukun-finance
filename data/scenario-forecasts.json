@@ -1,0 +1,1326 @@
+[
+  {
+    "id": "dec5b759-c392-4a11-8f8e-385450d3eeda",
+    "topicId": "msci",
+    "title": "IHSG & keputusan MSCI",
+    "analyst": "Tim Dukun · penilaian mockup 9 Desember 2026",
+    "probabilityLabel": "Penilaian analis",
+    "createdAt": "2026-12-09T07:03:24.156Z",
+    "dueAt": "2027-06-30T17:00:00.000Z",
+    "outcomeScope": "Kriteria hasil direvisi pada 9 Desember 2026; peluang berasal dari snapshot awal.",
+    "scoreable": true,
+    "scoreabilityNote": null,
+    "countries": [
+      {
+        "id": "360",
+        "name": "Indonesia",
+        "role": "fokus"
+      },
+      {
+        "id": "840",
+        "name": "Amerika Serikat",
+        "role": "pemain"
+      }
+    ],
+    "flows": [],
+    "steps": [
+      {
+        "kind": "pemain",
+        "text": "MSCI, regulator, emiten, dan investor."
+      },
+      {
+        "kind": "insentif",
+        "text": "Kredibilitas indeks dan akses pasar modal."
+      },
+      {
+        "kind": "jebakan_komitmen",
+        "text": "Reformasi keterbukaan dan konsekuensinya bagi emiten."
+      },
+      {
+        "kind": "analogi_sejarah",
+        "text": "Perubahan klasifikasi negara lain menjadi pembanding terbatas."
+      },
+      {
+        "kind": "skenario",
+        "text": "Konsultasi diumumkan 15 Oktober 2026; MSCI menargetkan keputusan akhir Juni 2027."
+      },
+      {
+        "kind": "tanda",
+        "text": "Pantau keputusan MSCI, keterbukaan emiten, dan IHSG YTD."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "a",
+        "label": "MSCI memutuskan Indonesia tetap Emerging",
+        "criteria": "MSCI memutuskan Indonesia tetap Emerging",
+        "probability": 0.4,
+        "originalLabel": "Tetap Emerging dengan pemantauan/syarat diperpanjang"
+      },
+      {
+        "id": "b",
+        "label": "MSCI memutuskan turun kelas ke Standalone atau Frontier",
+        "criteria": "MSCI memutuskan turun kelas ke Standalone atau Frontier",
+        "probability": 0.35,
+        "originalLabel": "Diturunkan ke Standalone → arus keluar dana pasif"
+      },
+      {
+        "id": "c",
+        "label": "Semua kasus lain sampai tenggat: penundaan, perpanjangan, atau belum ada keputusan",
+        "criteria": "Semua kasus lain sampai tenggat: penundaan, perpanjangan, atau belum ada keputusan",
+        "probability": 0.25,
+        "originalLabel": "Keputusan ditunda, konsultasi diperpanjang"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "konsultasi",
+        "label": "Konsultasi MSCI berjalan; keputusan ditargetkan akhir Juni 2027",
+        "kind": "manual"
+      },
+      {
+        "id": "free-float",
+        "label": "Lebih dari 300 emiten belum memenuhi free float 15%",
+        "kind": "manual"
+      },
+      {
+        "id": "ihsg",
+        "label": "IHSG YTD di bawah −30%",
+        "metric": "ihsgYtd",
+        "operator": "lt",
+        "threshold": -30,
+        "maxAgeMs": 604800000
+      },
+      {
+        "id": "sanksi",
+        "label": "Satgas OJK–BEI mengumumkan sanksi atau penghapusan pencatatan",
+        "kind": "manual"
+      },
+      {
+        "id": "pembekuan",
+        "label": "MSCI mencabut pembekuan perubahan indeks",
+        "kind": "manual"
+      }
+    ],
+    "result": null,
+    "manualObservations": {
+      "konsultasi": {
+        "met": true,
+        "observedAt": "2026-12-09T07:03:48.104Z",
+        "source": "https://ir.msci.com/news-releases/news-release-details/msci-launches-consultation-proposal-reclassify-indonesia",
+        "note": "Pengumuman 15 Oktober 2026; keputusan akhir ditargetkan akhir Juni 2027."
+      }
+    },
+    "resolutionCriteria": {
+      "source": "Rilis resmi MSCI",
+      "priority": [
+        "b",
+        "a",
+        "c"
+      ],
+      "cases": {
+        "a": "MSCI memutuskan Indonesia tetap Emerging",
+        "b": "MSCI memutuskan turun kelas ke Standalone atau Frontier",
+        "c": "Semua kasus lain sampai tenggat: penundaan, perpanjangan, atau belum ada keputusan"
+      }
+    },
+    "criteriaRecordedAt": "2026-12-09T07:07:56.850Z",
+    "originalOutcomeScope": "Pilihan asli mockup; belum terbukti saling lepas dan menyeluruh."
+  },
+  {
+    "id": "af00cead-06bf-485c-8270-97f64485d550",
+    "topicId": "danantara",
+    "title": "Danantara 12 bulan",
+    "analyst": "Tim Dukun · penilaian mockup 9 Desember 2026",
+    "probabilityLabel": "Penilaian analis",
+    "createdAt": "2026-12-09T07:03:24.166Z",
+    "dueAt": "2027-12-31T17:00:00.000Z",
+    "outcomeScope": "Kriteria hasil direvisi pada 9 Desember 2026; peluang berasal dari snapshot awal.",
+    "scoreable": true,
+    "scoreabilityNote": null,
+    "countries": [
+      {
+        "id": "360",
+        "name": "Indonesia",
+        "role": "fokus"
+      },
+      {
+        "id": "840",
+        "name": "Amerika Serikat",
+        "role": "pemain"
+      }
+    ],
+    "flows": [],
+    "steps": [
+      {
+        "kind": "pemain",
+        "text": "Danantara, pemerintah, BUMN dan investor."
+      },
+      {
+        "kind": "insentif",
+        "text": "Investasi dan kebutuhan tata kelola serta keterbukaan."
+      },
+      {
+        "kind": "jebakan_komitmen",
+        "text": "Komitmen proyek besar dan keterbukaan kinerja investasi."
+      },
+      {
+        "kind": "analogi_sejarah",
+        "text": "Temasek dan 1MDB hanya pembanding institusional; bukan penyamaan."
+      },
+      {
+        "kind": "skenario",
+        "text": "Pantau transparansi dan laporan investasi."
+      },
+      {
+        "kind": "tanda",
+        "text": "Pantau laporan audit dan perubahan tata kelola."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "a",
+        "label": "Tidak ada B atau C",
+        "criteria": "Tidak ada B atau C",
+        "probability": 0.5,
+        "originalLabel": "Tumbuh dengan keterbukaan parsial; pasar menunggu"
+      },
+      {
+        "id": "b",
+        "label": "Temuan resmi transaksi pihak berelasi atau selisih return harga indeks Danantara dikurangi IHSG ≤ −15 poin persentase dalam tiga bulan setelah laporan media tata kelola",
+        "criteria": "Temuan resmi transaksi pihak berelasi atau selisih return harga indeks Danantara dikurangi IHSG ≤ −15 poin persentase dalam tiga bulan setelah laporan media tata kelola",
+        "probability": 0.35,
+        "originalLabel": "Sorotan tata kelola meningkat → tekanan saham BUMN & rupiah"
+      },
+      {
+        "id": "c",
+        "label": "Setidaknya dua: mayoritas pengawas independen, CEO tidak merangkap jabatan publik, laporan DIM diaudit dan dipublikasikan",
+        "criteria": "Setidaknya dua: mayoritas pengawas independen, CEO tidak merangkap jabatan publik, laporan DIM diaudit dan dipublikasikan",
+        "probability": 0.15,
+        "originalLabel": "Reformasi ala Temasek: dewan independen, laporan kinerja publik"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "aliran",
+        "label": "Media melaporkan aliran dana besar ke grup swasta",
+        "kind": "manual"
+      },
+      {
+        "id": "oecd",
+        "label": "OECD atau lembaga internasional menyoroti tata kelola",
+        "kind": "manual"
+      },
+      {
+        "id": "audit",
+        "label": "Laporan kinerja investasi DIM diaudit dan diterbitkan",
+        "kind": "manual"
+      },
+      {
+        "id": "ceo",
+        "label": "CEO tidak lagi merangkap menteri",
+        "kind": "manual"
+      },
+      {
+        "id": "bei",
+        "label": "Danantara resmi tercatat di BEI",
+        "kind": "manual"
+      }
+    ],
+    "result": null,
+    "resolutionCriteria": {
+      "source": "OJK, KPK, BPK, pengadilan dan Pasardana",
+      "priority": [
+        "c",
+        "b",
+        "a"
+      ],
+      "index": {
+        "constituents": [
+          "BBRI",
+          "BMRI",
+          "TLKM",
+          "SMGR",
+          "BBNI",
+          "BBTN",
+          "MTEL"
+        ],
+        "frozenAt": "2026-12-09",
+        "weighting": "Kapitalisasi pasar penuh pada penutupan hari pertama jendela",
+        "window": "Tiga bulan mulai tanggal laporan media tata kelola bersumber",
+        "benchmark": "IHSG Pasardana pada jendela yang sama",
+        "suspension": "Harga terakhir",
+        "returnMethod": "Perubahan harga tanpa dividen",
+        "threshold": "Return indeks Danantara dikurangi return IHSG ≤ −15 poin persentase"
+      },
+      "cases": {
+        "a": "Tidak ada B atau C",
+        "b": "Temuan resmi transaksi pihak berelasi atau selisih return harga indeks Danantara dikurangi IHSG ≤ −15 poin persentase dalam tiga bulan setelah laporan media tata kelola",
+        "c": "Setidaknya dua: mayoritas pengawas independen, CEO tidak merangkap jabatan publik, laporan DIM diaudit dan dipublikasikan"
+      }
+    },
+    "criteriaRecordedAt": "2026-12-09T07:15:17.393Z",
+    "originalOutcomeScope": "Pilihan asli mockup; belum terbukti saling lepas dan menyeluruh.",
+    "criteriaRevisions": [
+      {
+        "criteria": {
+          "source": "OJK, KPK, BPK, pengadilan dan Pasardana",
+          "priority": [
+            "c",
+            "b",
+            "a"
+          ],
+          "cases": {
+            "a": "Tidak ada B atau C",
+            "b": "Temuan resmi transaksi pihak berelasi atau indeks grup BUMN-Danantara turun ≥15% relatif IHSG dalam tiga bulan setelah laporan media tata kelola",
+            "c": "Setidaknya dua: mayoritas pengawas independen, CEO tidak merangkap jabatan publik, laporan DIM diaudit dan dipublikasikan"
+          }
+        },
+        "recordedAt": "2026-12-09T07:07:56.851Z",
+        "replacedAt": "2026-12-09T07:12:15.196Z"
+      },
+      {
+        "criteria": {
+          "source": "OJK, KPK, BPK, pengadilan dan Pasardana",
+          "priority": [
+            "c",
+            "b",
+            "a"
+          ],
+          "index": {
+            "constituents": [
+              "BBRI",
+              "BMRI",
+              "TLKM",
+              "SMGR",
+              "BBNI",
+              "BBTN",
+              "MTEL"
+            ],
+            "frozenAt": "2026-12-09",
+            "weighting": "Kapitalisasi pasar penuh pada penutupan hari pertama jendela",
+            "window": "Tiga bulan mulai tanggal laporan media tata kelola bersumber",
+            "benchmark": "IHSG Pasardana pada jendela yang sama",
+            "suspension": "Harga terakhir"
+          },
+          "cases": {
+            "a": "Tidak ada B atau C",
+            "b": "Temuan resmi transaksi pihak berelasi atau indeks grup BUMN-Danantara turun ≥15% relatif IHSG dalam tiga bulan setelah laporan media tata kelola",
+            "c": "Setidaknya dua: mayoritas pengawas independen, CEO tidak merangkap jabatan publik, laporan DIM diaudit dan dipublikasikan"
+          }
+        },
+        "recordedAt": "2026-12-09T07:12:15.197Z",
+        "replacedAt": "2026-12-09T07:15:17.393Z"
+      }
+    ]
+  },
+  {
+    "id": "c7f719ba-3750-482f-b30c-1415fb2abe43",
+    "topicId": "bbm",
+    "title": "Harga BBM 2027",
+    "analyst": "Tim Dukun · penilaian mockup 9 Desember 2026",
+    "probabilityLabel": "Penilaian analis",
+    "createdAt": "2026-12-09T07:03:24.167Z",
+    "dueAt": "2027-12-31T17:00:00.000Z",
+    "outcomeScope": "Kriteria hasil direvisi pada 9 Desember 2026; peluang berasal dari snapshot awal.",
+    "scoreable": true,
+    "scoreabilityNote": null,
+    "countries": [
+      {
+        "id": "360",
+        "name": "Indonesia",
+        "role": "fokus"
+      },
+      {
+        "id": "840",
+        "name": "Amerika Serikat",
+        "role": "pemain"
+      }
+    ],
+    "flows": [],
+    "steps": [
+      {
+        "kind": "pemain",
+        "text": "Pemerintah, Pertamina, APBN, OPEC+ dan masyarakat."
+      },
+      {
+        "kind": "insentif",
+        "text": "Stabilitas daya beli dan kapasitas fiskal."
+      },
+      {
+        "kind": "jebakan_komitmen",
+        "text": "Komitmen harga berhadapan dengan biaya impor."
+      },
+      {
+        "kind": "analogi_sejarah",
+        "text": "Penyesuaian BBM terdahulu merupakan pembanding, bukan prediksi."
+      },
+      {
+        "kind": "skenario",
+        "text": "Harga Brent, kurs dan kebijakan subsidi memengaruhi risiko."
+      },
+      {
+        "kind": "tanda",
+        "text": "Pantau Brent, JISDOR dan pengumuman subsidi."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "a",
+        "label": "Tidak ada perubahan harga sampai 30 Juni dan tidak ada B atau C hingga 31 Desember",
+        "criteria": "Tidak ada perubahan harga sampai 30 Juni dan tidak ada B atau C hingga 31 Desember",
+        "probability": 0.45,
+        "originalLabel": "Harga BBM subsidi ditahan sampai pertengahan 2027"
+      },
+      {
+        "id": "b",
+        "label": "Perubahan lain: kenaikan kurang 20%, penurunan, atau pengalihan resmi subsidi ke BLT",
+        "criteria": "Perubahan lain: kenaikan kurang 20%, penurunan, atau pengalihan resmi subsidi ke BLT",
+        "probability": 0.4,
+        "originalLabel": "Penyesuaian bertahap / subsidi dialihkan ke BLT pada 2027"
+      },
+      {
+        "id": "c",
+        "label": "Kenaikan setidaknya 20% dalam satu penyesuaian",
+        "criteria": "Kenaikan setidaknya 20% dalam satu penyesuaian",
+        "probability": 0.15,
+        "originalLabel": "Kenaikan besar mendadak"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "brent",
+        "label": "Brent di atas US$100/barel",
+        "metric": "brent",
+        "operator": "gt",
+        "threshold": 100,
+        "maxAgeMs": 5356800000
+      },
+      {
+        "id": "jisdor",
+        "label": "JISDOR di atas 19.000",
+        "metric": "jisdor",
+        "operator": "gt",
+        "threshold": 19000,
+        "maxAgeMs": 604800000
+      },
+      {
+        "id": "blt",
+        "label": "Skema subsidi ke BLT diumumkan resmi",
+        "kind": "manual"
+      },
+      {
+        "id": "januari",
+        "label": "Harga BBM subsidi Januari 2027 diumumkan naik",
+        "kind": "manual"
+      }
+    ],
+    "result": null,
+    "resolutionCriteria": {
+      "source": "ESDM dan Pertamina",
+      "priority": [
+        "c",
+        "b",
+        "a"
+      ],
+      "cases": {
+        "a": "Tidak ada perubahan harga sampai 30 Juni dan tidak ada B atau C hingga 31 Desember",
+        "b": "Perubahan lain: kenaikan kurang 20%, penurunan, atau pengalihan resmi subsidi ke BLT",
+        "c": "Kenaikan setidaknya 20% dalam satu penyesuaian"
+      },
+      "window": "Harga Pertalite atau Solar subsidi dibanding 9 Desember 2026; perubahan hingga 31 Desember 2027"
+    },
+    "criteriaRecordedAt": "2026-12-09T07:07:56.851Z",
+    "originalOutcomeScope": "Pilihan asli mockup; belum terbukti saling lepas dan menyeluruh.",
+    "newsObservations": [
+      {
+        "newsId": "08248f45b482e4d40a95",
+        "title": "Airlangga Sebut Belum Ada Kenaikan Harga BBM Pertalite di Awal 2027",
+        "source": "CNBC Indonesia",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQN1AxcnotVFc5TXdwNmpHS3M1RGlYVTR1SGlLQ0twN2NRWFJITGxlTFg3TVlSNnFOTXZ3dGVNVERjaldNN2U0UWkzc1BCaTlEZEJpR2xPaWJXZFZScUVGbzUyOE44dUtUQXQzaEpZMXdyR0hZNXpOTHlYQ01xQUdQcV9HNkgyamlOQlNJYmJRMDdld2E1aGxKc0lfQ01hd0huWVQybncyUGUwcEprNHQ2cE1lU0cxazJpWVFWaTdERW9POU9Z0gHKAUFVX3lxTFA1S3N2bW1rUEsxZy0xbEE2RlNsR29UZ3V5RUZMRXR0bThnMnFtNTNFTDZ2RF90RU03WExOekRXOHhENThJRldWYXZUdWs1b2Q3RnZKdGRPMUh4OG8wVEwzbVo1cUxrR3F2c2RaM0JxMkhtZDdMejlwdDJ1a01fM3pUbzE5ZmhPTzg4T3BkSTV4MmREX0hOd3FjVVJMVm9qbl9KSFNoZXk5WG1wcUJNUGJDQVZ4VV85cVA5c1ltSVpHSWtOQm1pTTdCaXc?oc=5",
+        "publishedAt": "2026-12-11T08:50:02+07:00",
+        "note": "Pernyataan tentang awal 2027; bukan penetapan harga atau hasil skenario.",
+        "type": "observasi"
+      }
+    ]
+  },
+  {
+    "id": "853c4411-b3e6-46f0-9f1f-de9951037bd7",
+    "topicId": "rupiah",
+    "title": "Rupiah 6 bulan ke depan",
+    "analyst": "Tim Dukun · penilaian mockup 9 Desember 2026",
+    "probabilityLabel": "Penilaian analis",
+    "createdAt": "2026-12-09T07:07:56.836Z",
+    "dueAt": "2027-06-30T17:00:00.000Z",
+    "outcomeScope": "Kriteria hasil direvisi pada 9 Desember 2026; peluang berasal dari snapshot awal.",
+    "scoreable": true,
+    "scoreabilityNote": null,
+    "countries": [
+      {
+        "id": "156",
+        "name": "China",
+        "role": "pemain"
+      },
+      {
+        "id": "360",
+        "name": "Indonesia",
+        "role": "fokus"
+      },
+      {
+        "id": "392",
+        "name": "Jepang",
+        "role": "terkait"
+      },
+      {
+        "id": "682",
+        "name": "Arab Saudi",
+        "role": "terkait"
+      },
+      {
+        "id": "840",
+        "name": "Amerika Serikat",
+        "role": "pemain"
+      }
+    ],
+    "flows": [
+      {
+        "from": "840",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Suku bunga The Fed → arus modal keluar/masuk"
+      },
+      {
+        "from": "156",
+        "to": "360",
+        "kind": "dukungan",
+        "label": "Ekspor komoditas & permintaan nikel/batubara"
+      },
+      {
+        "from": "682",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Harga minyak → impor BBM & subsidi"
+      }
+    ],
+    "steps": [
+      {
+        "kind": "pemain",
+        "text": "Pemerintah (program besar MBG, Danantara, target tumbuh 6%), Bank Indonesia (BI-Rate 6%, intervensi), investor asing (menilai tata kelola, isu MSCI), The Fed (arah dolar global)."
+      },
+      {
+        "kind": "insentif",
+        "text": "Pemerintah ingin pertumbuhan & program tetap jalan; BI ingin rupiah stabil tanpa menghabiskan cadangan; investor asing butuh imbal hasil sepadan risiko."
+      },
+      {
+        "kind": "jebakan_komitmen",
+        "text": "Belanja besar sulit dipangkas tanpa kehilangan muka → tekanan fiskal & rupiah dijawab dengan intervensi dan suku bunga, bukan pengetatan belanja."
+      },
+      {
+        "kind": "analogi_sejarah",
+        "text": "Mirip ‘taper tantrum’ 2013 & tekanan 2018 (rupiah tertekan, BI menaikkan bunga, lalu stabil). Bedanya: cadangan devisa kini lebih besar (US$146,8 miliar), tapi utang & komitmen di luar APBN (Danantara) lebih kabur."
+      },
+      {
+        "kind": "skenario",
+        "text": "Tiga jalur di bawah; peluang adalah penilaian."
+      },
+      {
+        "kind": "tanda",
+        "text": "Bila tanda-tanda menyala, peluang skenario B naik."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "a",
+        "label": "Maksimum harian ≤19.000 dan minimum ≥18.000",
+        "criteria": "Maksimum harian ≤19.000 dan minimum ≥18.000",
+        "probability": 0.55,
+        "originalLabel": "A · Tertahan 18.000–19.000 lewat intervensi"
+      },
+      {
+        "id": "b",
+        "label": "Maksimum harian >19.000",
+        "criteria": "Maksimum harian >19.000",
+        "probability": 0.3,
+        "originalLabel": "B · Tembus 19.000–20.000 (cadev tergerus / MSCI turunkan status)"
+      },
+      {
+        "id": "c",
+        "label": "Minimum harian <18.000 dan maksimum ≤19.000",
+        "criteria": "Minimum harian <18.000 dan maksimum ≤19.000",
+        "probability": 0.15,
+        "originalLabel": "C · Menguat di bawah 18.000 (dolar global melemah + reformasi tata kelola)"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "jisdor",
+        "label": "JISDOR di atas 19.000",
+        "metric": "jisdor",
+        "operator": "gt",
+        "threshold": 19000,
+        "maxAgeMs": 604800000
+      },
+      {
+        "id": "manual-1",
+        "label": "Cadangan devisa di bawah US$140 miliar",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-2",
+        "label": "Yield SBN 10 tahun di atas 9%",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-3",
+        "label": "MSCI menurunkan status pasar Indonesia",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-4",
+        "label": "Selisih JISDOR vs ECB di atas 1%",
+        "kind": "manual"
+      }
+    ],
+    "result": null,
+    "resolutionCriteria": {
+      "source": "JISDOR Bank Indonesia",
+      "priority": [
+        "b",
+        "c",
+        "a"
+      ],
+      "cases": {
+        "a": "Maksimum harian ≤19.000 dan minimum ≥18.000",
+        "b": "Maksimum harian >19.000",
+        "c": "Minimum harian <18.000 dan maksimum ≤19.000"
+      },
+      "window": "1 Desember 2026–30 Juni 2027"
+    },
+    "criteriaRecordedAt": "2026-12-09T07:07:56.847Z",
+    "originalOutcomeScope": "Kriteria penyelesaian 9 Desember 2026; prioritas sesuai definisi."
+  },
+  {
+    "id": "fecd4005-7728-49ec-ae4a-fb5cfd932575",
+    "topicId": "lcs",
+    "title": "Laut China Selatan & Natuna 12 bulan",
+    "analyst": "Tim Dukun · penilaian mockup 9 Desember 2026",
+    "probabilityLabel": "Penilaian analis",
+    "createdAt": "2026-12-09T07:07:56.845Z",
+    "dueAt": "2027-12-31T17:00:00.000Z",
+    "outcomeScope": "Kriteria hasil direvisi pada 9 Desember 2026; peluang berasal dari snapshot awal.",
+    "scoreable": true,
+    "scoreabilityNote": null,
+    "countries": [
+      {
+        "id": "36",
+        "name": "Australia",
+        "role": "terkait"
+      },
+      {
+        "id": "156",
+        "name": "China",
+        "role": "pemain"
+      },
+      {
+        "id": "158",
+        "name": "Taiwan",
+        "role": "terdampak"
+      },
+      {
+        "id": "360",
+        "name": "Indonesia",
+        "role": "fokus"
+      },
+      {
+        "id": "392",
+        "name": "Jepang",
+        "role": "terkait"
+      },
+      {
+        "id": "458",
+        "name": "Malaysia",
+        "role": "terdampak"
+      },
+      {
+        "id": "608",
+        "name": "Filipina",
+        "role": "terdampak"
+      },
+      {
+        "id": "704",
+        "name": "Vietnam",
+        "role": "terdampak"
+      },
+      {
+        "id": "840",
+        "name": "Amerika Serikat",
+        "role": "pemain"
+      }
+    ],
+    "flows": [
+      {
+        "from": "156",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Usulan pengembangan bersama di Natuna Utara"
+      },
+      {
+        "from": "156",
+        "to": "608",
+        "kind": "konflik",
+        "label": "Sengketa karang & pangkalan"
+      },
+      {
+        "from": "156",
+        "to": "704",
+        "kind": "tekanan",
+        "label": "Klaim tumpang tindih"
+      },
+      {
+        "from": "840",
+        "to": "608",
+        "kind": "dukungan",
+        "label": "Aliansi pertahanan"
+      },
+      {
+        "from": "392",
+        "to": "608",
+        "kind": "dukungan",
+        "label": "Kerja sama keamanan maritim"
+      }
+    ],
+    "steps": [
+      {
+        "kind": "pemain",
+        "text": "China (memperluas kehadiran lewat ‘pengembangan bersama’), Indonesia (pidato New Asia Forum mengakui klaim tumpang tindih), Filipina & Vietnam (sengketa aktif), AS & sekutu (patroli, aliansi)."
+      },
+      {
+        "kind": "insentif",
+        "text": "China ingin legitimasi klaim tanpa perang; Indonesia ingin investasi & stabilitas; Filipina butuh dukungan AS; AS ingin menahan pengaruh China tanpa konflik langsung."
+      },
+      {
+        "kind": "jebakan_komitmen",
+        "text": "Sekali ‘klaim tumpang tindih’ diakui di forum internasional, sulit ditarik kembali; China dapat memakainya sebagai preseden di perundingan berikutnya."
+      },
+      {
+        "kind": "analogi_sejarah",
+        "text": "Pola ‘salami slicing’ di Scarborough (2012) & pembangunan pulau buatan Spratly (2014–2016): perubahan bertahap tanpa perang. Tidak cocok: Indonesia bukan pengklaim fitur, sehingga taruhannya ZEE & perikanan."
+      },
+      {
+        "kind": "skenario",
+        "text": "Konflik bersenjata besar tetap kecil peluangnya; risiko utama ada pada insiden kapal & nelayan."
+      },
+      {
+        "kind": "tanda",
+        "text": "Tanda ini menggeser peluang ke skenario B/C."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "a",
+        "label": "Tidak ada B, C atau D",
+        "criteria": "Tidak ada B, C atau D",
+        "probability": 0.55,
+        "originalLabel": "A · Status quo + kerja sama terbatas tanpa rincian publik"
+      },
+      {
+        "id": "b",
+        "label": "Insiden kapal pemerintah China di ZEE Natuna atau protes diplomatik resmi RI tanpa korban tembak-menembak",
+        "criteria": "Insiden kapal pemerintah China di ZEE Natuna atau protes diplomatik resmi RI tanpa korban tembak-menembak",
+        "probability": 0.35,
+        "originalLabel": "B · Insiden kapal/nelayan di Natuna & ketegangan diplomatik, tanpa konflik bersenjata"
+      },
+      {
+        "id": "c",
+        "label": "Bentrokan bersenjata antar militer atau penjaga pantai di LCS, termasuk Indonesia, tanpa memenuhi D",
+        "criteria": "Bentrokan bersenjata antar militer atau penjaga pantai di LCS, termasuk Indonesia, tanpa memenuhi D",
+        "probability": 0.08,
+        "originalLabel": "C · Bentrokan terbatas di kawasan (terutama Filipina–China), Indonesia tidak terlibat langsung"
+      },
+      {
+        "id": "d",
+        "label": "Perang terbuka antarnegara: deklarasi atau operasi militer berkelanjutan ≥7 hari",
+        "criteria": "Perang terbuka antarnegara: deklarasi atau operasi militer berkelanjutan ≥7 hari",
+        "probability": 0.02,
+        "originalLabel": "D · Konflik bersenjata besar di kawasan"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "manual-0",
+        "label": "Perjanjian joint development dengan wilayah spesifik",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-1",
+        "label": "Insiden kapal penjaga pantai China di Natuna Utara",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-2",
+        "label": "Protes nelayan atau laporan Bakamla",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-3",
+        "label": "Latihan militer AS–Filipina dekat Spratly",
+        "kind": "manual"
+      }
+    ],
+    "result": null,
+    "resolutionCriteria": {
+      "source": "Kemlu, Bakamla, TNI AL, Reuters atau AP",
+      "priority": [
+        "d",
+        "c",
+        "b",
+        "a"
+      ],
+      "cases": {
+        "a": "Tidak ada B, C atau D",
+        "b": "Insiden kapal pemerintah China di ZEE Natuna atau protes diplomatik resmi RI tanpa korban tembak-menembak",
+        "c": "Bentrokan bersenjata antar militer atau penjaga pantai di LCS, termasuk Indonesia, tanpa memenuhi D",
+        "d": "Perang terbuka antarnegara: deklarasi atau operasi militer berkelanjutan ≥7 hari"
+      }
+    },
+    "criteriaRecordedAt": "2026-12-09T07:07:56.848Z",
+    "originalOutcomeScope": "Kriteria penyelesaian 9 Desember 2026; prioritas sesuai definisi."
+  },
+  {
+    "id": "30f94e0d-2db7-4ee0-89d4-eea72b33e582",
+    "topicId": "pangan",
+    "title": "Harga pangan jelang Ramadan 2027",
+    "analyst": "Tim Dukun · penilaian mockup 9 Desember 2026",
+    "probabilityLabel": "Penilaian analis",
+    "createdAt": "2026-12-09T07:07:56.846Z",
+    "dueAt": "2027-03-31T17:00:00.000Z",
+    "outcomeScope": "Dasar Pangan direvisi sebelum data hasil tersedia; peluang berasal dari snapshot awal 9 Desember 2026.",
+    "scoreable": true,
+    "scoreabilityNote": null,
+    "countries": [
+      {
+        "id": "36",
+        "name": "Australia",
+        "role": "pemain"
+      },
+      {
+        "id": "76",
+        "name": "Brasil",
+        "role": "pemain"
+      },
+      {
+        "id": "360",
+        "name": "Indonesia",
+        "role": "fokus"
+      },
+      {
+        "id": "704",
+        "name": "Vietnam",
+        "role": "terkait"
+      },
+      {
+        "id": "764",
+        "name": "Thailand",
+        "role": "terkait"
+      },
+      {
+        "id": "840",
+        "name": "Amerika Serikat",
+        "role": "pemain"
+      }
+    ],
+    "flows": [
+      {
+        "from": "840",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Kedelai impor"
+      },
+      {
+        "from": "76",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Kedelai & gula"
+      },
+      {
+        "from": "36",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Gandum → terigu"
+      },
+      {
+        "from": "764",
+        "to": "360",
+        "kind": "dukungan",
+        "label": "Beras & tapioka"
+      },
+      {
+        "from": "704",
+        "to": "360",
+        "kind": "dukungan",
+        "label": "Beras"
+      }
+    ],
+    "steps": [
+      {
+        "kind": "pemain",
+        "text": "Pemerintah & Bulog (stok, operasi pasar), importir (kedelai, gandum), perajin tahu-tempe & UMKM, petani singkong/cabai, cuaca, kurs."
+      },
+      {
+        "kind": "insentif",
+        "text": "Pemerintah ingin harga stabil menjelang puasa (sensitif politik); importir menahan stok saat kurs mahal; UMKM memilih mengecilkan ukuran daripada menaikkan harga."
+      },
+      {
+        "kind": "jebakan_komitmen",
+        "text": "Pembatasan impor (ubi kayu/tapioka) demi swasembada sulit dicabut cepat walau pasokan dalam negeri belum siap."
+      },
+      {
+        "kind": "analogi_sejarah",
+        "text": "Krisis kedelai 2008, 2013 & 2022 (mogok perajin, harga naik, lalu reda setelah intervensi). Pola musiman: harga cabai & telur naik jelang Ramadan hampir tiap tahun."
+      },
+      {
+        "kind": "skenario",
+        "text": "Kenaikan musiman hampir pasti; yang menentukan adalah besarnya."
+      },
+      {
+        "kind": "tanda",
+        "text": "Dicentang otomatis dari data harga."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "a",
+        "label": "Bukan B dan bukan C",
+        "criteria": "Bukan B dan bukan C",
+        "probability": 0.5,
+        "originalLabel": "A · Naik musiman wajar (cabai, telur, beras) lalu reda setelah Lebaran"
+      },
+      {
+        "id": "b",
+        "label": "Kedelai atau terigu curah naik ≥10%, atau cabai rawit merah, telur ayam ras atau beras medium naik ≥25%",
+        "criteria": "Kedelai atau terigu curah naik ≥10%, atau cabai rawit merah, telur ayam ras atau beras medium naik ≥25%",
+        "probability": 0.35,
+        "originalLabel": "B · Lonjakan tajam bahan impor (kedelai, terigu) karena rupiah + stok tipis"
+      },
+      {
+        "id": "c",
+        "label": "Kelima komoditas naik <3%, termasuk turun",
+        "criteria": "Kelima komoditas naik <3%, termasuk turun",
+        "probability": 0.15,
+        "originalLabel": "C · Harga stabil berkat operasi pasar & impor dibuka"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "manual-0",
+        "label": "Kedelai impor di atas Rp12.000/kg",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-1",
+        "label": "Cabai rawit merah di atas Rp80.000/kg",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-2",
+        "label": "Mogok perajin tahu-tempe berulang",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-3",
+        "label": "Tapioka Cianjur di atas Rp15.000/kg",
+        "kind": "manual"
+      }
+    ],
+    "result": null,
+    "resolutionCriteria": {
+      "source": "BPN nasional: snapshot harian 3–15 Desember 2026 dan rata-rata Maret 2027",
+      "priority": [
+        "c",
+        "b",
+        "a"
+      ],
+      "cases": {
+        "a": "Bukan B dan bukan C",
+        "b": "Kedelai atau terigu curah naik ≥10%, atau cabai rawit merah, telur ayam ras atau beras medium naik ≥25%",
+        "c": "Kelima komoditas naik <3%, termasuk turun"
+      },
+      "window": "Rata-rata Maret 2027 dibanding rata-rata harian 3–15 Desember 2026"
+    },
+    "criteriaRecordedAt": "2026-12-09T07:16:59.763Z",
+    "originalOutcomeScope": "Kriteria penyelesaian 9 Desember 2026; prioritas sesuai definisi.",
+    "criteriaRevisions": [
+      {
+        "recordedAt": "2026-12-09T07:16:59.763Z",
+        "previousCriteria": {
+          "source": "Bapanas: rata-rata nasional bulanan",
+          "priority": [
+            "c",
+            "b",
+            "a"
+          ],
+          "cases": {
+            "a": "Bukan B dan bukan C",
+            "b": "Kedelai atau terigu curah naik ≥10%, atau cabai rawit merah, telur ayam ras atau beras medium naik ≥25%",
+            "c": "Kelima komoditas naik <3%, termasuk turun"
+          },
+          "window": "Rata-rata Maret 2027 dibanding rata-rata November 2026"
+        },
+        "reason": "Revisi dasar karena data November tidak lengkap; sebelum data hasil Maret 2027 tersedia."
+      }
+    ]
+  },
+  {
+    "id": "b4789a98-42bb-4b24-a528-72f77fa96a16",
+    "topicId": "ltj",
+    "title": "Rare earth & persaingan AS–China",
+    "analyst": "Tim Dukun · penilaian mockup 9 Desember 2026",
+    "probabilityLabel": "Penilaian analis",
+    "createdAt": "2026-12-09T07:07:56.846Z",
+    "dueAt": "2027-12-31T17:00:00.000Z",
+    "outcomeScope": "Kriteria hasil direvisi pada 9 Desember 2026; peluang berasal dari snapshot awal.",
+    "scoreable": true,
+    "scoreabilityNote": null,
+    "countries": [
+      {
+        "id": "36",
+        "name": "Australia",
+        "role": "terkait"
+      },
+      {
+        "id": "104",
+        "name": "Myanmar",
+        "role": "terkait"
+      },
+      {
+        "id": "156",
+        "name": "China",
+        "role": "pemain"
+      },
+      {
+        "id": "180",
+        "name": "Kongo",
+        "role": "terkait"
+      },
+      {
+        "id": "360",
+        "name": "Indonesia",
+        "role": "fokus"
+      },
+      {
+        "id": "392",
+        "name": "Jepang",
+        "role": "terkait"
+      },
+      {
+        "id": "840",
+        "name": "Amerika Serikat",
+        "role": "pemain"
+      }
+    ],
+    "flows": [
+      {
+        "from": "156",
+        "to": "840",
+        "kind": "konflik",
+        "label": "Kontrol ekspor rare earth (penundaan s.d. 10 Jan 2027)"
+      },
+      {
+        "from": "840",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Mencari pasokan mineral kritis"
+      },
+      {
+        "from": "156",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Investasi pengolahan & nikel"
+      },
+      {
+        "from": "36",
+        "to": "840",
+        "kind": "dukungan",
+        "label": "Pasokan alternatif"
+      },
+      {
+        "from": "104",
+        "to": "156",
+        "kind": "dukungan",
+        "label": "Bijih rare earth"
+      }
+    ],
+    "steps": [
+      {
+        "kind": "pemain",
+        "text": "China (menguasai pengolahan & magnet), AS (mencari pasokan di luar China), Indonesia (klaim cadangan >US$200 miliar, larangan ekspor bahan mentah), Australia (pemasok alternatif)."
+      },
+      {
+        "kind": "insentif",
+        "text": "China mempertahankan dominasi; AS butuh pasokan cepat; Indonesia ingin hilirisasi & posisi tawar."
+      },
+      {
+        "kind": "jebakan_komitmen",
+        "text": "Klaim besar tanpa data mengundang tekanan & tawaran sebelum industri pengolahan siap; larangan ekspor menahan arus kas jangka pendek."
+      },
+      {
+        "kind": "analogi_sejarah",
+        "text": "Larangan ekspor bijih nikel 2014/2020 → investasi smelter China masif. Pola serupa bisa terulang untuk rare earth."
+      },
+      {
+        "kind": "skenario",
+        "text": "Yang paling mungkin: Indonesia jadi rebutan investasi, bukan medan perang."
+      },
+      {
+        "kind": "tanda",
+        "text": "Bukti data cadangan akan mengubah peluang."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "a",
+        "label": "Kesepakatan investasi pengolahan LTJ ≥US$500 juta dengan mitra diumumkan resmi",
+        "criteria": "Kesepakatan investasi pengolahan LTJ ≥US$500 juta dengan mitra diumumkan resmi",
+        "probability": 0.45,
+        "originalLabel": "A · Indonesia jadi rebutan investasi pengolahan (dominan China)"
+      },
+      {
+        "id": "b",
+        "label": "Tidak ada A atau C",
+        "criteria": "Tidak ada A atau C",
+        "probability": 0.35,
+        "originalLabel": "B · Klaim tak terbukti/pelan; perhatian memudar"
+      },
+      {
+        "id": "c",
+        "label": "AS mengenakan tarif atau syarat dagang yang secara eksplisit mengaitkan akses mineral kritis Indonesia",
+        "criteria": "AS mengenakan tarif atau syarat dagang yang secara eksplisit mengaitkan akses mineral kritis Indonesia",
+        "probability": 0.2,
+        "originalLabel": "C · Tekanan dagang AS (tarif/syarat) untuk akses mineral"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "manual-0",
+        "label": "Lokasi, kadar dan tonase diumumkan",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-1",
+        "label": "Larangan ekspor LTJ diterbitkan",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-2",
+        "label": "Perubahan kontrol ekspor China",
+        "kind": "manual"
+      },
+      {
+        "id": "manual-3",
+        "label": "Kesepakatan investasi pengolahan LTJ",
+        "kind": "manual"
+      }
+    ],
+    "result": null,
+    "resolutionCriteria": {
+      "source": "ESDM, Kemenko dan USTR",
+      "priority": [
+        "c",
+        "a",
+        "b"
+      ],
+      "cases": {
+        "a": "Kesepakatan investasi pengolahan LTJ ≥US$500 juta dengan mitra diumumkan resmi",
+        "b": "Tidak ada A atau C",
+        "c": "AS mengenakan tarif atau syarat dagang yang secara eksplisit mengaitkan akses mineral kritis Indonesia"
+      }
+    },
+    "criteriaRecordedAt": "2026-12-09T07:12:15.197Z",
+    "originalOutcomeScope": "Kriteria penyelesaian 9 Desember 2026; prioritas sesuai definisi.",
+    "criteriaRevisions": [
+      {
+        "criteria": {
+          "source": "ESDM, Kemenko dan USTR",
+          "priority": [
+            "c",
+            "a",
+            "b"
+          ],
+          "cases": {
+            "a": "Kesepakatan investasi pengolahan LTJ ≥US$500 juta dengan mitra diumumkan resmi",
+            "b": "Tidak ada A atau C",
+            "c": "AS mengenakan tarif atau syarat dagang yang secara eksplisit mengaitkan akses mineral kritis Indonesia"
+          }
+        },
+        "recordedAt": "2026-12-09T07:07:56.849Z",
+        "replacedAt": "2026-12-09T07:12:15.197Z"
+      }
+    ]
+  },
+  {
+    "id": "ea346387-fc66-40f3-a91f-ff75e2552fd2",
+    "topicId": "asch",
+    "title": "Indonesia di antara AS & China",
+    "analyst": "Tim Dukun · penilaian mockup 10 Desember 2026",
+    "probabilityLabel": "Penilaian analis",
+    "createdAt": "2026-12-10T05:21:44.600Z",
+    "dueAt": "2027-12-31T16:59:59.000Z",
+    "outcomeScope": "Kriteria dan peluang dicatat 10 Desember 2026; A adalah sisa termasuk ketika kondisi B dan C sama-sama terjadi.",
+    "scoreable": true,
+    "scoreabilityNote": null,
+    "countries": [
+      {
+        "id": "360",
+        "name": "Indonesia",
+        "role": "fokus"
+      },
+      {
+        "id": "840",
+        "name": "Amerika Serikat",
+        "role": "pemain"
+      },
+      {
+        "id": "156",
+        "name": "China",
+        "role": "pemain"
+      },
+      {
+        "id": "376",
+        "name": "Israel",
+        "role": "terkait"
+      },
+      {
+        "id": "608",
+        "name": "Filipina",
+        "role": "terdampak"
+      },
+      {
+        "id": "036",
+        "name": "Australia",
+        "role": "terkait"
+      }
+    ],
+    "flows": [
+      {
+        "from": "840",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Perdagangan dan mineral kritis"
+      },
+      {
+        "from": "156",
+        "to": "360",
+        "kind": "tekanan",
+        "label": "Joint development Natuna dan investasi pengolahan LTJ"
+      },
+      {
+        "from": "360",
+        "to": "840",
+        "kind": "dukungan",
+        "label": "Keanggotaan Board of Peace"
+      }
+    ],
+    "steps": [
+      {
+        "kind": "pemain",
+        "text": "Indonesia, Amerika Serikat, China, DPR dan publik."
+      },
+      {
+        "kind": "insentif",
+        "text": "Akses pasar, investasi dan pasokan mineral kritis menjadi kepentingan yang berbeda."
+      },
+      {
+        "kind": "jebakan_komitmen",
+        "text": "Komitmen kepada salah satu pihak dapat memengaruhi pilihan diplomasi terhadap pihak lain."
+      },
+      {
+        "kind": "analogi_sejarah",
+        "text": "Kebijakan bebas aktif dan pengalaman negara Asia Tenggara menjadi pembanding terbatas."
+      },
+      {
+        "kind": "skenario",
+        "text": "Tiga hasil membandingkan komitmen yang memenuhi kriteria; keduanya sekaligus masuk A."
+      },
+      {
+        "kind": "tanda",
+        "text": "Pantau dokumen joint development, ART, mineral kritis, dan pembayaran iuran Board of Peace."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "a",
+        "label": "Tidak ada B maupun C, atau kondisi B dan C sama-sama terjadi",
+        "criteria": "Tidak ada B maupun C, atau kondisi B dan C sama-sama terjadi",
+        "probability": 0.5,
+        "originalLabel": "Hedging atau komitmen seimbang"
+      },
+      {
+        "id": "b",
+        "label": "Perjanjian joint development dengan wilayah spesifik di ZEE Natuna ditandatangani atau kesepakatan investasi pengolahan LTJ ≥US$500 juta dengan perusahaan atau negara China; tanpa C",
+        "criteria": "Perjanjian joint development dengan wilayah spesifik di ZEE Natuna ditandatangani atau kesepakatan investasi pengolahan LTJ ≥US$500 juta dengan perusahaan atau negara China; tanpa C",
+        "probability": 0.3,
+        "originalLabel": "Condong China"
+      },
+      {
+        "id": "c",
+        "label": "ART AS–RI berlaku resmi dan kesepakatan mineral kritis dengan AS ditandatangani; tanpa B",
+        "criteria": "ART AS–RI berlaku resmi dan kesepakatan mineral kritis dengan AS ditandatangani; tanpa B",
+        "probability": 0.2,
+        "originalLabel": "Condong AS"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "joint-development",
+        "label": "Joint development Natuna ditandatangani dengan wilayah spesifik",
+        "kind": "manual"
+      },
+      {
+        "id": "art",
+        "label": "ART AS–RI berlaku resmi",
+        "kind": "manual"
+      },
+      {
+        "id": "mineral-kritis",
+        "label": "Kesepakatan mineral kritis dengan AS atau investasi pengolahan LTJ China ≥US$500 juta",
+        "kind": "manual"
+      },
+      {
+        "id": "board-of-peace",
+        "label": "Indonesia menyetor iuran Board of Peace",
+        "kind": "manual"
+      }
+    ],
+    "result": null,
+    "originalOutcomeScope": "Kriteria 10 Desember 2026; A merupakan sisa termasuk kedua kondisi terpenuhi.",
+    "resolutionCriteria": {
+      "source": "Kemlu, Kemenko Perekonomian, USTR, Federal Register dan kantor berita resmi",
+      "window": "Sampai 31 Desember 2027",
+      "cases": {
+        "a": "Tidak ada B maupun C, atau kondisi B dan C sama-sama terjadi",
+        "b": "Perjanjian joint development dengan wilayah spesifik di ZEE Natuna ditandatangani atau kesepakatan investasi pengolahan LTJ ≥US$500 juta dengan perusahaan atau negara China; tanpa C",
+        "c": "ART AS–RI berlaku resmi dan kesepakatan mineral kritis dengan AS ditandatangani; tanpa B"
+      }
+    },
+    "criteriaRecordedAt": "2026-12-10T05:21:44.604Z",
+    "manualObservations": {
+      "board-of-peace": {
+        "met": false,
+        "observedAt": "2026-02-20T17:00:00.000Z",
+        "source": "https://www.antaranews.com/berita/5428786/menlu-ri-kirim-8000-pasukan-bukan-bayar-1-miliar-dolar-as",
+        "note": "Menlu 20 Februari: Indonesia menjadi anggota tanpa menyetor US$1 miliar; tidak memastikan status pembayaran setelah tanggal itu."
+      }
+    },
+    "newsObservations": [
+      {
+        "newsId": "6c9bbbb02ee7ee351854",
+        "title": "Trump Pastikan AS Perpanjang Gencatan Dagang dengan China",
+        "source": "Bloomberg Technoz",
+        "url": "https://www.bloombergtechnoz.com/detail-news/130386/trump-pastikan-as-perpanjang-gencatan-dagang-dengan-china",
+        "publishedAt": "2026-12-11T08:50:00+07:00",
+        "note": "Pernyataan mengenai AS–China; bukan keputusan ART AS–RI maupun hasil skenario.",
+        "type": "observasi"
+      }
+    ]
+  }
+]

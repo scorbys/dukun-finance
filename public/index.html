@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dukun Finance — Prediksi Saham, Kripto, Komoditas & Pangan</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script>/* Capture ke Figma hanya bila diminta lewat #figmacapture=... */
+    if (location.hash.startsWith("#figmacapture")) { const s = document.createElement("script"); s.src = "https://mcp.figma.com/mcp/html-to-design/capture.js"; s.async = true; document.head.appendChild(s); }</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🔮</span> Dukun <b>Finance</b></div>
+    <form id="search" class="search" autocomplete="off">
+      <input id="searchInput" placeholder="Cari saham (BBCA, TLKM, IHSG) atau koin (BTC, ETH, SOL)…" />
+      <button type="submit">Prediksi</button>
+    </form>
+    <button id="themeToggle" class="ghost" title="Ganti tema">◐</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="pasar">📊 Pasar</button>
+    <button class="tab" data-tab="saham">🏦 Saham</button>
+    <button class="tab" data-tab="kripto">₿ Kripto</button>
+    <button class="tab" data-tab="bubble">🫧 Bubble</button>
+    <button class="tab" data-tab="futures">🎯 Sinyal Futures</button>
+    <button class="tab" data-tab="komoditas">🌾 Komoditas & Pangan</button>
+    <button class="tab" data-tab="medsos">💬 Medsos & Buzzer</button>
+  </nav>
+
+  <main>
+    <!-- ================= PASAR ================= -->
+    <section id="tab-pasar" class="panel active">
+      <div id="tickerStrip" class="ticker-strip"><div class="skeleton">Memuat data pasar…</div></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h2>Prediksi IHSG</h2><span class="muted" id="ihsgStamp"></span></div>
+          <div id="ihsgForecast" class="forecast-row"><div class="skeleton">Menghitung prediksi…</div></div>
+          <div class="chart-box"><canvas id="ihsgChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Berita pasar terkini</h2><span id="marketSent" class="pill"></span></div>
+          <div id="breakingMarket"></div>
+          <ul id="marketNews" class="news-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SAHAM / KRIPTO (template sama) ================= -->
+    <section id="tab-saham" class="panel">
+      <div class="asset-bar">
+        <input id="stockInput" value="BBCA" placeholder="Kode saham, mis. BBCA" />
+        <button data-go="stock">Analisis</button>
+        <div class="quick">
+          <span class="muted">Cepat:</span>
+          <button class="chip" data-stock="IHSG">IHSG</button><button class="chip" data-stock="BBCA">BBCA</button><button class="chip" data-stock="BBRI">BBRI</button><button class="chip" data-stock="BMRI">BMRI</button><button class="chip" data-stock="TLKM">TLKM</button><button class="chip" data-stock="ASII">ASII</button><button class="chip" data-stock="GOTO">GOTO</button><button class="chip" data-stock="ADRO">ADRO</button><button class="chip" data-stock="ANTM">ANTM</button>
+        </div>
+      </div>
+      <div class="card"><h2>Sinyal saham</h2><p class="muted">LONG saja, tanpa leverage. Perdagangan berisiko dan bukan saran investasi.</p><label>Modal (Rp) <input type="number" id="stockCapital" value="10000000" min="0"></label> <label>Risiko (%) <input type="number" id="stockRisk" value="1" min="0" max="100"></label> <button id="stockScan">Pindai saham</button><div id="stockSignals">Tekan pindai untuk melihat sinyal.</div></div>
+      <div id="stockView" class="asset-view"><div class="empty">Pilih kode saham untuk melihat prediksi.</div></div>
+    </section>
+
+    <section id="tab-kripto" class="panel">
+      <div class="asset-bar">
+        <input id="cryptoInput" value="BTC" placeholder="Nama/simbol koin, mis. BTC" />
+        <button data-go="crypto">Analisis</button>
+        <div class="quick" id="cryptoQuick"><span class="muted">Memuat koin teratas…</span></div>
+      </div>
+      <div id="cryptoView" class="asset-view"><div class="empty">Pilih koin untuk melihat prediksi.</div></div>
+    </section>
+
+    <!-- ================= BUBBLE ================= -->
+    <section id="tab-bubble" class="panel">
+      <div class="bubble-bar" id="bubbleControls">
+        <div class="seg">
+          <button data-period="1h">1 jam</button><button data-period="24h" class="on">24 jam</button><button data-period="7d">7 hari</button><button data-period="30d">30 hari</button>
+        </div>
+        <label>Ukuran <select id="bubbleSize"><option value="marketCap">Market cap</option><option value="volume">Volume 24 jam</option><option value="change">Besar perubahan</option></select></label>
+        <label>Tampilkan <select id="bubbleFilter"><option value="all">Semua</option><option value="trending">🔥 Trending saja</option><option value="perp">Ada futures</option><option value="gainers">Yang naik</option><option value="losers">Yang turun</option></select></label>
+        <label>Jumlah <select id="bubbleN"><option value="100">Top 100</option><option value="50">Top 50</option><option value="25">Top 25</option></select></label>
+        <label class="check"><span>&nbsp;</span><span><input type="checkbox" id="bubbleStable" checked> Sembunyikan stablecoin</span></label>
+        <button id="bubbleRefresh" class="ghost">↻ Muat ulang</button>
+        <span id="bubbleCount" class="pill"></span>
+        <span id="bubbleStatus"></span>
+      </div>
+      <div class="bubble-layout">
+        <div class="bubble-wrap"><canvas id="bubbleCanvas"></canvas><div id="bubbleTip" class="bubble-tip" hidden></div></div>
+        <aside class="bubble-side">
+          <div class="card"><div id="bubbleBreadth" class="small"></div></div>
+          <div class="card"><h3>🔥 Trending dicari</h3><ul class="mini-list" id="bubbleTrending"></ul></div>
+          <div class="card"><h3 class="up">Naik terbesar</h3><ul class="mini-list" id="bubbleGainers"></ul></div>
+          <div class="card"><h3 class="down">Turun terbesar</h3><ul class="mini-list" id="bubbleLosers"></ul></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= SINYAL FUTURES ================= -->
+    <section id="tab-futures" class="panel">
+      <div class="warn-box">⚠️ Trading futures dengan leverage sangat berisiko — posisi bisa terlikuidasi dan modal habis. Sinyal di bawah adalah hasil aturan teknikal + uji balik, <b>bukan saran investasi</b>. Aplikasi ini tidak membuka posisi apa pun; keputusan & eksekusi sepenuhnya di tanganmu. Jangan pakai uang yang tidak siap hilang.</div>
+      <div id="fxRegime" class="impact"></div>
+      <div class="fx-bar">
+        <label>Modal (USDT) <input id="fxCapital" type="number" min="0" step="10"></label>
+        <label>Risiko per trade (%) <input id="fxRisk" type="number" min="0.1" max="10" step="0.1"></label>
+        <label>Confidence minimum <select id="fxMinGrade"><option value="C" selected>Semua (≥ 50%)</option><option value="B">B ke atas (≥ 57%)</option><option value="A">A saja (≥ 65%)</option></select></label>
+        <label>Arah <select id="fxSide"><option value="">Long & short</option><option value="LONG">Long saja</option><option value="SHORT">Short saja</option></select></label>
+        <button id="fxRescan" class="ghost">↻ Pindai ulang</button>
+        <span class="spacer"></span>
+        <label>Analisis koin <span class="row" style="margin:0"><input id="fxCoin" placeholder="SOL, DOGE, PEPE…" style="width:140px"><button id="fxGo">Analisis</button></span></label>
+      </div>
+      <div id="fxList"></div>
+      <div id="fxRejected" class="rejected-row"></div>
+      <div id="fxDetail"></div>
+      <div class="card">
+        <div class="card-head"><h3>⏳ Hampir siap <span class="pill" id="fxNearCount"></span></h3><span class="muted small">belum ada pola, tapi harga dekat titik masuk · confidence perkiraan ≥ 50% · pantau, jangan masuk dulu</span></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Koin</th><th>Calon setup</th><th class="num">Harga</th><th class="num">Level pemicu</th><th class="num">Jarak</th><th class="num">Confidence</th><th>Yang ditunggu</th></tr></thead><tbody id="fxNear"></tbody></table></div>
+      </div>
+      <details class="card">
+        <summary><b>Altcoin tanpa setup saat ini</b> <span class="muted small">— dipantau, belum ada titik masuk yang sesuai aturan</span></summary>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Koin</th><th class="num">Harga</th><th class="num">24 jam</th><th>Tren 4j</th><th class="num">RSI 4j</th><th class="num">Funding</th></tr></thead><tbody id="fxWatch"></tbody></table></div>
+      </details>
+      <details class="card">
+        <summary><b>Bagaimana sinyal dibuat?</b></summary>
+        <ul class="small">
+          <li><b>Trend pullback</b>: tren 4 jam naik (EMA20 &gt; EMA50 &gt; EMA200), harga turun menyentuh EMA20, RSI 40–62, candle tutup hijau → LONG. Kebalikannya untuk SHORT.</li>
+          <li><b>Breakout / breakdown retest</b>: candle tutup menembus high/low 20 candle dengan volume ≥ 1,5× rata-rata → order limit di level yang ditembus.</li>
+          <li><b>SL</b> di balik swing terakhir (dibatasi 1–2,5 ATR). <b>TP1</b> = 1,5× jarak SL, <b>TP2</b> = 3× jarak SL. Di TP1 tutup 50% dan geser SL ke entry.</li>
+          <li><b>Confidence</b> = perkiraan peluang harga mencapai TP1 sebelum SL. Dihitung dari semua setup serupa (jenis, arah, searah/melawan tren besar & BTC) di ±100 altcoin selama ≈5,5 bulan, lalu disesuaikan dengan riwayat koin itu sendiri. Setup &lt; 50% tidak ditampilkan. Grade: A ≥ 65%, B ≥ 57%, C ≥ 50%.</li>
+          <li><b>EV</b> (nilai harapan) dalam R: rata-rata hasil per trade jika setup ini diulang banyak kali, dengan TP1 = +1,5R (50%) dan sisa ke TP2 = +3R atau kembali ke entry. 1R = rugi jika kena SL.</li>
+          <li><b>Leverage maks</b> dipilih agar harga likuidasi ≥ 2,5× lebih jauh dari SL (maks 10×). <b>Ukuran posisi</b> dihitung supaya rugi di SL = modal × risiko%.</li>
+          <li>Data: Gate.io (bursa lain tidak bisa diakses dari jaringan ini). Harga di bursa lain bisa sedikit berbeda.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ================= KOMODITAS & PANGAN ================= -->
+    <section id="tab-komoditas" class="panel">
+      <div class="card">
+        <div class="card-head"><h2>Harga bahan pokok</h2><span class="muted">Sumber: Panel Harga Badan Pangan Nasional</span></div>
+        <div class="filters">
+          <label>Provinsi <select id="provSelect"><option value="">Nasional (rata-rata)</option></select></label>
+          <label>Kota/Kab. <select id="citySelect" disabled><option value="">Semua</option></select></label>
+          <label>Level harga
+            <select id="levelSelect">
+              <option value="3">Konsumen (eceran)</option>
+              <option value="2">Pedagang besar</option>
+              <option value="1">Produsen / petani</option>
+            </select>
+          </label>
+          <input id="foodFilter" placeholder="Filter komoditas… (beras, cabai)" />
+        </div>
+        <label>Bandingkan komoditas <select id="foodCompareSelect"></select></label> <button id="foodCompare">Bandingkan provinsi</button><div id="foodCompareResult"></div>
+        <div id="foodImpact" class="impact"></div>
+        <div id="foodGrid" class="food-grid"><div class="skeleton">Memuat harga pangan…</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Komoditas global</h2><span class="muted">Harga futures · Yahoo Finance · dikaitkan ke emiten BEI</span></div>
+        <div class="table-wrap">
+          <table class="table" id="commodityTable">
+            <thead><tr><th>Komoditas</th><th class="num">Harga</th><th class="num">1 hari</th><th class="num">1 minggu</th><th class="num">1 bulan</th><th>Tren 30 hari</th><th>Terkait</th></tr></thead>
+            <tbody><tr><td colspan="7" class="skeleton">Memuat…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MEDSOS & BUZZER ================= -->
+    <section id="tab-medsos" class="panel">
+      <div class="asset-bar">
+        <input id="socialInput" value="IHSG" placeholder="Kata kunci / ticker / topik, mis. BBCA, GOTO, bitcoin" />
+        <button data-go="social">Lacak</button>
+        <span class="muted small">Gratis: X, Threads, Instagram, Facebook, TikTok, YouTube, Reddit (via pencarian site:) + Mastodon</span>
+      </div>
+      <div id="socialView"><div class="empty">Masukkan kata kunci untuk melihat keriuhan netizen & pelacakan pengunggah pertama.</div></div>
+
+      <details class="card import">
+        <summary><b>Impor postingan manual</b> <span class="muted">— tempel postingan dari Instagram/Facebook/WhatsApp/Telegram untuk dianalisis</span></summary>
+        <p class="muted small">Format per baris: <code>2026-11-20 09:15 | @akun | isi postingan</code>, atau CSV dengan kolom <code>time,author,text,followers</code>, atau JSON array.</p>
+        <textarea id="importText" rows="7" placeholder="2026-11-20 09:01 | @cuanmaster | $GOTO siap terbang ARA besok, serok sebelum telat!!&#10;2026-11-20 09:03 | @saham_gacor | $GOTO siap terbang ARA besok, serok sebelum telat!&#10;2026-11-20 09:20 | @investor_biasa | GOTO naik lagi tapi volumenya aneh"></textarea>
+        <div class="row"><select id="importPlatform"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>WhatsApp</option><option>Telegram</option><option>X/Twitter</option><option>Lainnya</option></select><button id="importBtn">Analisis impor</button></div>
+        <div id="importView"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    ⚠️ Prediksi ini adalah estimasi statistik dari harga historis, makro, berita, dan sentimen media sosial — <b>bukan saran investasi</b>.
+    Pasar dipengaruhi banyak hal yang tidak bisa ditebak. Rentang = interval keyakinan 80%. Indikasi buzzer adalah petunjuk, bukan bukti.
+  </footer>
+
+  <template id="assetTpl">
+    <div class="asset-head">
+      <div>
+        <div class="asset-name"></div>
+        <div class="asset-price"></div>
+      </div>
+      <div class="stance"></div>
+    </div>
+    <div class="shock"></div>
+    <div class="forecast-row"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Harga & proyeksi</h3><span class="muted small legend-note">Garis putus = proyeksi tengah · area = rentang 80%</span></div>
+        <div class="chart-box tall"><canvas class="priceChart"></canvas></div>
+        <div class="backtest muted small"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Faktor pendorong</h3><span class="muted small">kontribusi ke perubahan harga per hari</span></div>
+        <div class="factors"></div>
+        <h4>Makro</h4>
+        <div class="macro"></div>
+        <h4>Teknikal</h4>
+        <div class="tech"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Berita</h3><span class="pill news-pill"></span></div>
+        <ul class="news-list news"></ul>
+      </div>
+      <div class="card social-mini"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Grafik TradingView</h3><span class="muted small">widget resmi TradingView · bisa ganti timeframe & indikator</span></div>
+      <div class="tv-box tv-asset"></div>
+    </div>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+import { generateKeyPairSync } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import path from 'node:path';
+const directory=path.join(homedir(),'.dukun');
+await mkdir(directory,{recursive:true,mode:0o700});
+const {publicKey,privateKey}=generateKeyPairSync('x25519');
+await writeFile(path.join(directory,'evidence-private.pem'),privateKey.export({format:'pem',type:'pkcs8'}),{mode:0o600,flag:'wx'});
+await writeFile(path.join(directory,'evidence-public.txt'),publicKey.export({format:'der',type:'spki'}).toString('base64'),{mode:0o600,flag:'wx'});
+console.log('Pasangan kunci dibuat di direktori privat pengguna.');

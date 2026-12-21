@@ -1,0 +1,11 @@
+{
+  "sources": {
+    "2026-02": "https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1775623867.pdf#page=23",
+    "2026-03": "https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1776912136.pdf#page=21"
+  },
+  "prices": {
+    "Kedelai impor": { "2026-02": 10924, "2026-03": 10998 },
+    "Gula konsumsi": { "2026-02": 18230, "2026-03": 18412 },
+    "Minyak goreng curah": { "2026-02": 17734, "2026-03": 18019 }
+  }
+}

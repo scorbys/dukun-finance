@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "web/dist",
+  "crons": [{ "path": "/api/cron", "schedule": "0 23 * * *" }],
+  "rewrites": [{ "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }]
+}

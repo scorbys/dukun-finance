@@ -1,0 +1,882 @@
+[
+  {
+    "kind": "forex",
+    "key": "USDIDR",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-05T01:24:57.205Z",
+    "createdDate": "2026-12-05",
+    "base": 18407,
+    "price": 18420.726151786646,
+    "low": 18344.55828599757,
+    "high": 18497.2102717852,
+    "probUp": 0.5911733908186441,
+    "source": "Frankfurter · ECB",
+    "baseDate": "2026-12-04",
+    "result": {
+      "actual": 18375,
+      "actualDate": "2026-12-07",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 0.24884980564161552,
+      "evaluatedAt": "2026-12-07T18:51:14.494Z"
+    }
+  },
+  {
+    "kind": "forex",
+    "key": "USDIDR",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-05T01:24:57.205Z",
+    "createdDate": "2026-12-05",
+    "base": 18407,
+    "price": 18426.659675848805,
+    "low": 18256.723533188273,
+    "high": 18598.177607954185,
+    "probUp": 0.5586948210468569,
+    "source": "Frankfurter · ECB",
+    "baseDate": "2026-12-04",
+    "result": {
+      "actual": 18391,
+      "actualDate": "2026-12-11",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 0.19389742726771964,
+      "evaluatedAt": "2026-12-11T17:52:41.930Z"
+    }
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-05T01:25:09.195Z",
+    "createdDate": "2026-12-05",
+    "base": 5410.69,
+    "price": 5412.2857558566275,
+    "low": 5295.172181874538,
+    "high": 5531.989536302221,
+    "probUp": 0.506891822404149,
+    "source": "Pasardana",
+    "baseDate": "2026-12-04",
+    "result": {
+      "actual": 5357.99,
+      "actualDate": "2026-12-07",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 1.013360529911922,
+      "evaluatedAt": "2026-12-11T08:58:26.548Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-03",
+        "previousResult": {
+          "actual": 5386.75,
+          "actualDate": "2026-12-06",
+          "directionCorrect": false,
+          "insideBand": true,
+          "errorPct": 0.474047539919753,
+          "evaluatedAt": "2026-12-07T02:51:14.653Z"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-05T01:25:09.195Z",
+    "createdDate": "2026-12-05",
+    "base": 5410.69,
+    "price": 5422.579980323812,
+    "low": 5163.710763328592,
+    "high": 5694.426932629777,
+    "probUp": 0.5229311454363152,
+    "source": "Pasardana",
+    "baseDate": "2026-12-04",
+    "result": {
+      "actual": 5194.49,
+      "actualDate": "2026-12-11",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 4.390998545070124,
+      "evaluatedAt": "2026-12-14T02:18:01.508Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-03",
+        "previousResult": {
+          "actual": 5267.18,
+          "actualDate": "2026-12-10",
+          "directionCorrect": false,
+          "insideBand": true,
+          "errorPct": 2.9503449725244213,
+          "evaluatedAt": "2026-12-11T02:10:44.063Z"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "BBCA",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-05T01:54:30.025Z",
+    "createdDate": "2026-12-05",
+    "base": 6100,
+    "price": 6110.504356489064,
+    "low": 5894.87295317984,
+    "high": 6334.023444988862,
+    "probUp": 0.5244707190480586,
+    "source": "Pasardana",
+    "baseDate": "2026-12-04",
+    "result": {
+      "actual": 6050,
+      "actualDate": "2026-12-07",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 1.0000720080836967,
+      "evaluatedAt": "2026-12-11T08:58:26.548Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-03",
+        "previousResult": {
+          "actual": 6050,
+          "actualDate": "2026-12-06",
+          "directionCorrect": false,
+          "insideBand": true,
+          "errorPct": 1.0000720080836967,
+          "evaluatedAt": "2026-12-07T10:51:15.610Z"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "BBCA",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-05T01:54:30.025Z",
+    "createdDate": "2026-12-05",
+    "base": 6100,
+    "price": 6156.058341696728,
+    "low": 5680.861926109599,
+    "high": 6671.00429464702,
+    "probUp": 0.5580161300328369,
+    "source": "Pasardana",
+    "baseDate": "2026-12-04",
+    "result": {
+      "actual": 5900,
+      "actualDate": "2026-12-11",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 4.3399718931648845,
+      "evaluatedAt": "2026-12-14T22:18:09.641Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-03",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-05T03:15:24.946Z",
+    "createdDate": "2026-12-05",
+    "base": 44058.69567917303,
+    "price": 42867.3460913685,
+    "low": 38969.241839606555,
+    "high": 47155.3788108216,
+    "probUp": 0.3562511978827464,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-05",
+    "result": {
+      "actual": 46697.448026159735,
+      "actualDate": "2026-12-06",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": -8.20195127717821,
+      "evaluatedAt": "2026-12-06T17:32:12.944Z"
+    }
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "1 minggu",
+    "steps": 7,
+    "createdAt": "2026-12-05T03:15:24.946Z",
+    "createdDate": "2026-12-05",
+    "base": 44058.69567917303,
+    "price": 41820.754258623645,
+    "low": 32497.165244868567,
+    "high": 53819.32465744401,
+    "probUp": 0.39555621416870274,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-05",
+    "result": {
+      "actual": 47829.42140580422,
+      "actualDate": "2026-12-12",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": -12.562700886972067,
+      "evaluatedAt": "2026-12-12T17:14:53.930Z"
+    }
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-07T03:53:29.208Z",
+    "createdDate": "2026-12-07",
+    "base": 47080.5247852558,
+    "price": 46710.128591745495,
+    "low": 43647.077669652346,
+    "high": 49988.137340393405,
+    "probUp": 0.4406794617066469,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-07",
+    "result": {
+      "actual": 46836.46261922151,
+      "actualDate": "2026-12-08",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": -0.2697343488621273,
+      "evaluatedAt": "2026-12-08T17:38:55.248Z"
+    }
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "1 minggu",
+    "steps": 7,
+    "createdAt": "2026-12-07T03:53:29.208Z",
+    "createdDate": "2026-12-07",
+    "base": 47080.5247852558,
+    "price": 45475.82043175121,
+    "low": 38005.59879867539,
+    "high": 54414.35760283191,
+    "probUp": 0.4021938065388641,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-07",
+    "result": {
+      "actual": 46653.85441341439,
+      "actualDate": "2026-12-14",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": -2.525051780768739,
+      "evaluatedAt": "2026-12-14T17:18:00.889Z"
+    }
+  },
+  {
+    "kind": "stock",
+    "key": "BBCA",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-07T03:53:55.295Z",
+    "createdDate": "2026-12-07",
+    "base": 6100,
+    "price": 6172.401311935399,
+    "low": 5880.180173839729,
+    "high": 6479.144657008642,
+    "probUp": 0.6223987645297826,
+    "source": "Pasardana",
+    "baseDate": "2026-12-04",
+    "result": {
+      "actual": 6050,
+      "actualDate": "2026-12-08",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 2.023162180750382,
+      "evaluatedAt": "2026-12-11T08:58:26.548Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-03",
+        "previousResult": {
+          "actual": 5875,
+          "actualDate": "2026-12-08",
+          "directionCorrect": false,
+          "insideBand": false,
+          "errorPct": 5.062149990389764,
+          "evaluatedAt": "2026-12-09T16:21:16.100Z"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "BBCA",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-07T03:53:55.295Z",
+    "createdDate": "2026-12-07",
+    "base": 6100,
+    "price": 6224.793359380604,
+    "low": 5585.029522975501,
+    "high": 6937.841994852215,
+    "probUp": 0.5945710149518466,
+    "source": "Pasardana",
+    "baseDate": "2026-12-04",
+    "result": {
+      "actual": 5800,
+      "actualDate": "2026-12-14",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 7.324023437596616,
+      "evaluatedAt": "2026-12-15T11:03:14.112Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-03",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-07T08:12:28.482Z",
+    "createdDate": "2026-12-07",
+    "base": 5366.97,
+    "price": 5338.142145856414,
+    "low": 5186.395974669965,
+    "high": 5494.328182525985,
+    "probUp": 0.40541780006357464,
+    "source": "Pasardana",
+    "baseDate": "2026-12-07",
+    "result": {
+      "actual": 5352.62,
+      "actualDate": "2026-12-08",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": -0.2704816359761386,
+      "evaluatedAt": "2026-12-11T08:58:26.548Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-06",
+        "previousResult": {
+          "actual": 5318.57,
+          "actualDate": "2026-12-08",
+          "directionCorrect": true,
+          "insideBand": true,
+          "errorPct": 0.367996394828185,
+          "evaluatedAt": "2026-12-09T02:31:49.072Z"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-07T08:12:28.482Z",
+    "createdDate": "2026-12-07",
+    "base": 5366.97,
+    "price": 5342.819658610209,
+    "low": 5009.160709837308,
+    "high": 5698.7035469578395,
+    "probUp": 0.46428940846224326,
+    "source": "Pasardana",
+    "baseDate": "2026-12-07",
+    "result": {
+      "actual": 5170.5,
+      "actualDate": "2026-12-14",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": 3.3327465160083003,
+      "evaluatedAt": "2026-12-15T02:18:01.400Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-06",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-09T07:19:03.402Z",
+    "createdDate": "2026-12-09",
+    "base": 5270.55,
+    "price": 5239.206631986824,
+    "low": 5094.664726814032,
+    "high": 5387.849368808266,
+    "probUp": 0.3923334833579044,
+    "source": "Pasardana",
+    "baseDate": "2026-12-09",
+    "result": {
+      "actual": 5312.35,
+      "actualDate": "2026-12-10",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": -1.376855214983519,
+      "evaluatedAt": "2026-12-11T08:58:26.548Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-08",
+        "previousResult": {
+          "actual": 5267.18,
+          "actualDate": "2026-12-10",
+          "directionCorrect": true,
+          "insideBand": true,
+          "errorPct": -0.5310881346978213,
+          "evaluatedAt": "2026-12-11T02:10:44.063Z"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-09T07:19:03.402Z",
+    "createdDate": "2026-12-09",
+    "base": 5270.55,
+    "price": 5227.618511158299,
+    "low": 4910.614524678278,
+    "high": 5565.08664259191,
+    "probUp": 0.4334641504308627,
+    "source": "Pasardana",
+    "baseDate": "2026-12-09",
+    "result": {
+      "actual": 5076.01,
+      "actualDate": "2026-12-16",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": 2.9867654153222567,
+      "evaluatedAt": "2026-12-21T03:15:56.001Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-08",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-10T05:20:12.544Z",
+    "createdDate": "2026-12-10",
+    "base": 5287.65,
+    "price": 5309.311529479257,
+    "low": 5166.069893790495,
+    "high": 5456.524881892071,
+    "probUp": 0.5759617671707369,
+    "source": "Pasardana",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 5194.49,
+      "actualDate": "2026-12-11",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 2.2104485614421687,
+      "evaluatedAt": "2026-12-14T02:18:01.508Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-09",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-10T05:20:12.544Z",
+    "createdDate": "2026-12-10",
+    "base": 5287.65,
+    "price": 5297.0623786117885,
+    "low": 4982.820307462505,
+    "high": 5631.12215804413,
+    "probUp": 0.5148654109633245,
+    "source": "Pasardana",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 5061.28,
+      "actualDate": "2026-12-17",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 4.6585523545780605,
+      "evaluatedAt": "2026-12-21T03:15:56.001Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-09",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-10T06:56:00.283Z",
+    "createdDate": "2026-12-10",
+    "base": 48778.71553834704,
+    "price": 49376.82564882242,
+    "low": 45453.981812536455,
+    "high": 53638.22516604639,
+    "probUp": 0.5748280955654795,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 46955.15713399328,
+      "actualDate": "2026-12-11",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": 5.1574069019054924,
+      "evaluatedAt": "2026-12-11T17:52:42.490Z"
+    }
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "1 minggu",
+    "steps": 7,
+    "createdAt": "2026-12-10T06:56:00.283Z",
+    "createdDate": "2026-12-10",
+    "base": 48778.71553834704,
+    "price": 48637.95354919268,
+    "low": 39071.24703660403,
+    "high": 60547.095495497175,
+    "probUp": 0.49325382611537677,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 43997.72832298428,
+      "actualDate": "2026-12-17",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": 10.546510929257135,
+      "evaluatedAt": "2026-12-21T03:16:07.910Z"
+    }
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-10T17:00:14.457Z",
+    "createdDate": "2026-12-11",
+    "base": 47588.30420369858,
+    "price": 46565.55828117567,
+    "low": 42908.67537043211,
+    "high": 50534.09827542136,
+    "probUp": 0.3667615176815935,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 47829.42140580422,
+      "actualDate": "2026-12-12",
+      "directionCorrect": false,
+      "insideBand": true,
+      "errorPct": -2.6424386653257304,
+      "evaluatedAt": "2026-12-12T17:14:53.930Z"
+    }
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "1 minggu",
+    "steps": 7,
+    "createdAt": "2026-12-10T17:00:14.457Z",
+    "createdDate": "2026-12-11",
+    "base": 47588.30420369858,
+    "price": 45782.96609936068,
+    "low": 36874.62526614648,
+    "high": 56843.424705377525,
+    "probUp": 0.4094113629284394,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 44773.932433549475,
+      "actualDate": "2026-12-18",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": 2.253618592266271,
+      "evaluatedAt": "2026-12-21T03:16:07.910Z"
+    }
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-11T01:37:08.167Z",
+    "createdDate": "2026-12-11",
+    "base": 5312.35,
+    "price": 5277.054491446436,
+    "low": 5133.575199570967,
+    "high": 5424.543913961231,
+    "probUp": 0.37830741923750827,
+    "source": "Pasardana",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 5170.5,
+      "actualDate": "2026-12-14",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": 2.060816003218968,
+      "evaluatedAt": "2026-12-15T02:18:01.400Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-09",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-11T01:37:08.167Z",
+    "createdDate": "2026-12-11",
+    "base": 5312.35,
+    "price": 5267.036911043154,
+    "low": 4952.185878372658,
+    "high": 5601.905603633607,
+    "probUp": 0.4293173268091149,
+    "source": "Pasardana",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 5191.5,
+      "actualDate": "2026-12-18",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": 1.4550112885130195,
+      "evaluatedAt": "2026-12-21T03:15:56.001Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-09",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "BBCA",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-11T03:46:38.986Z",
+    "createdDate": "2026-12-11",
+    "base": 6025,
+    "price": 6040.483958873255,
+    "low": 5838.5845526733965,
+    "high": 6249.365086388631,
+    "probUp": 0.538541668682764,
+    "source": "Pasardana",
+    "baseDate": "2026-12-10",
+    "result": {
+      "actual": 5800,
+      "actualDate": "2026-12-14",
+      "directionCorrect": false,
+      "insideBand": false,
+      "errorPct": 4.1462751529871555,
+      "evaluatedAt": "2026-12-15T11:03:14.112Z"
+    },
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-09",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "BBCA",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-11T03:46:38.986Z",
+    "createdDate": "2026-12-11",
+    "base": 6025,
+    "price": 6065.13627001373,
+    "low": 5621.172259315686,
+    "high": 6544.164860429724,
+    "probUp": 0.5445641929750479,
+    "source": "Pasardana",
+    "baseDate": "2026-12-10",
+    "result": null,
+    "revisions": [
+      {
+        "code": "stock-session-final-v1",
+        "at": "2026-12-11T08:58:26.548Z",
+        "reason": "Koreksi tanggal sesi WIB dan penilaian hanya memakai penutupan historis; hasil lama disimpan.",
+        "previousBaseDate": "2026-12-09",
+        "previousResult": null
+      }
+    ]
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-16T03:45:19.938Z",
+    "createdDate": "2026-12-16",
+    "base": 5090.61,
+    "price": 5059.499722314431,
+    "low": 4927.966440003659,
+    "high": 5194.543784287783,
+    "probUp": 0.38275585273381924,
+    "source": "Pasardana",
+    "baseDate": "2026-12-16",
+    "result": {
+      "actual": 5061.28,
+      "actualDate": "2026-12-17",
+      "directionCorrect": true,
+      "insideBand": true,
+      "errorPct": -0.03517445558374188,
+      "evaluatedAt": "2026-12-21T03:15:56.001Z"
+    }
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-16T03:45:19.938Z",
+    "createdDate": "2026-12-16",
+    "base": 5090.61,
+    "price": 5035.49774954964,
+    "low": 4747.469221918796,
+    "high": 5341.000941859964,
+    "probUp": 0.4063868213891442,
+    "source": "Pasardana",
+    "baseDate": "2026-12-16",
+    "result": null
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-21T03:15:56.007Z",
+    "createdDate": "2026-12-21",
+    "base": 5187.8,
+    "price": 5153.041718342367,
+    "low": 5019.164351499303,
+    "high": 5290.490028094978,
+    "probUp": 0.3717223299960653,
+    "source": "Pasardana",
+    "baseDate": "2026-12-21",
+    "result": null
+  },
+  {
+    "kind": "stock",
+    "key": "IHSG",
+    "label": "1 minggu",
+    "steps": 5,
+    "createdAt": "2026-12-21T03:15:56.007Z",
+    "createdDate": "2026-12-21",
+    "base": 5187.8,
+    "price": 5146.051545228909,
+    "low": 4851.889065141231,
+    "high": 5458.048638501178,
+    "probUp": 0.43017577405559654,
+    "source": "Pasardana",
+    "baseDate": "2026-12-21",
+    "result": null
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "Besok",
+    "steps": 1,
+    "createdAt": "2026-12-21T03:16:07.913Z",
+    "createdDate": "2026-12-21",
+    "base": 45722.14759484363,
+    "price": 44693.17770834808,
+    "low": 41634.46808398141,
+    "high": 47976.59789097915,
+    "probUp": 0.34035575802202267,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-21",
+    "result": null
+  },
+  {
+    "kind": "crypto",
+    "key": "bitcoin",
+    "label": "1 minggu",
+    "steps": 7,
+    "createdAt": "2026-12-21T03:16:07.913Z",
+    "createdDate": "2026-12-21",
+    "base": 45722.14759484363,
+    "price": 44109.79409744529,
+    "low": 36565.967889417305,
+    "high": 53209.96674293213,
+    "probUp": 0.403109421462367,
+    "source": "CoinGecko",
+    "baseDate": "2026-12-21",
+    "result": null
+  }
+]

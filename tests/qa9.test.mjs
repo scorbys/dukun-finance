@@ -1,0 +1,15 @@
+import { strict as assert } from 'node:assert';
+import { COMMODITIES, pinkFallback } from '../lib/pangan.js';
+import { isMarketNews } from '../lib/news.js';
+const coal = COMMODITIES.find(item => item.symbol === 'MTF=F');
+const result = pinkFallback(coal, { 'raw:Coal, Australian': { '2026-10': 100, '2026-11': 110 } });
+assert.equal(result.benchmark, 'Coal, Australian');
+assert.equal(result.sourceDate, '2026-11-01');
+assert.equal(result.change1d, null);
+assert.ok(Math.abs(result.change1m - 10) < 1e-10);
+assert.equal(pinkFallback(coal, { 'raw:Coal, Australian': { '2026-09': 100, '2026-11': 110 } }).change1m, null);
+assert.equal(isMarketNews({ source: 'Investing', title: 'Direktur Monopar Therapeutics menjual saham $700.317' }), false);
+assert.equal(isMarketNews({ source: 'Investing', title: 'Saham American Healthcare REIT mencapai rekor tertinggi di $60,69' }), false);
+assert.equal(isMarketNews({ source: 'Berita', title: 'Direktur BBCA membeli saham BEI Rp700 juta' }), true);
+assert.equal(isMarketNews({ source: 'Berita', title: 'The Fed dan inflasi menggerakkan bursa global' }), true);
+console.log('PASS QA9 fallback and market-news filtering');

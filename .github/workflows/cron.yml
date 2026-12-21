@@ -1,0 +1,15 @@
+name: Pembaruan data
+on:
+  workflow_dispatch:
+# Opsional: tambahkan jadwal jika penjadwal Vercel tidak dipakai.
+#  schedule:
+#    - cron: '0 23 * * *'
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Panggil dispatcher
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: curl --fail --silent --show-error -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron"

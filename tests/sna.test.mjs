@@ -1,0 +1,11 @@
+import { strict as assert } from 'node:assert';
+import { socialNetwork } from '../lib/sna.js';
+const n = socialNetwork([{platform:'Mastodon',author:'A',mentions:['b','B'],engagement:2},{platform:'Mastodon',author:'b',mentions:['A']},{platform:'X',author:'a'}]);
+assert.equal(n.nodes.length,3);
+assert.equal(n.edges.length,2);
+assert.equal(n.edges.find(e=>e.source==='Mastodon:a').count,2);
+assert.equal(n.nodes.find(x=>x.id==='Mastodon:a').degree,2);
+assert.notEqual(n.nodes.find(x=>x.id==='X:a').community,n.nodes.find(x=>x.id==='Mastodon:a').community);
+assert.equal(socialNetwork([{platform:'Mastodon',author:'a',mentions:['b']}],1).nodes.length,1);
+assert.deepEqual(socialNetwork([{platform:'Bluesky',author:'a',replyTo:'b'}]).edges.map(e=>e.type), ['reply']);
+console.log('PASS real mention graph, platform isolation, limit');
