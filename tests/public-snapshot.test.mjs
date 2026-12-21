@@ -47,6 +47,20 @@ test('usia cache mengurangi batas CDN dan data kedaluwarsa tidak diberikan', asy
   assert.equal(await snapshots.get('/api/market'),null);
 });
 
+test('snapshot yang dikonfigurasi bertahan tetap diberi penanda basi', async () => {
+  const {storage, routes, setTime} = fixture();
+  routes['/api/market'].retainExpired = true;
+  const snapshots = createPublicSnapshotStore({storage,routes,now:()=>current});
+  let current = 1_000_000;
+  await snapshots.put('/api/market',new URLSearchParams(),{value:5});
+  current += 7 * 86400_000;
+  const result = await snapshots.get('/api/market');
+  assert.equal(result.stale,true);
+  assert.equal(result.savedAt,1_000_000);
+  assert.equal(result.cacheControl,'public, s-maxage=0, stale-while-revalidate=0');
+  setTime(current);
+});
+
 test('skema diterapkan kembali saat membaca dan rekaman rusak ditolak', async () => {
   const {snapshots,records} = fixture();
   await snapshots.put('/api/market',new URLSearchParams(),{value:2});

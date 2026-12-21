@@ -49,7 +49,7 @@ const lq45 = new Set(
 const MIN_VALUE = 5_000_000_000,
   MIN_PRICE = 100;
 function Movers() {
-  const data = useData<{ items: StockSnapshot[] }>(
+  const data = useData<{ items: StockSnapshot[]; stale?: boolean; snapshotAt?: string }>(
     "/api/stocks/snapshot",
     60_000,
   );
@@ -68,6 +68,7 @@ function Movers() {
   const loss = [...valid].sort((a, b) => a.change1d! - b.change1d!).slice(0, 5);
   return (
     <Card freshness="saham" title="Saham penggerak">
+      {data.data?.stale && data.data.snapshotAt && <p className={`mb-3 ${muted}`}>Data per {new Date(data.data.snapshotAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB</p>}
       {data.data ? (
         <>
           <div className="mb-3 flex gap-2">

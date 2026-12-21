@@ -663,8 +663,9 @@ export async function refreshCuratedSnapshot(storage) {
 }
 export function createMarketSnapshotStore(storage) {
   return createPublicSnapshotStore({storage,routes:Object.fromEntries(marketSnapshotPaths.map(route => [route, {
-    maxAgeSeconds:route === '/api/macro' ? 3600 : 900,
+    maxAgeSeconds:route === '/api/macro' ? 86400 : 900,
     staleSeconds:86400,
+    retainExpired:true,
     sanitize:value => publicMarketData(route,value),
   }]))});
 }
@@ -719,6 +720,13 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
     } catch { return res.writeHead(500, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Penjadwal gagal'})); }
   }
   if (['/api/access','/api/capabilities'].includes(url.pathname) && req.method === 'GET') return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ writable }));
+  if (process.env.VERCEL && req.method === 'GET' && marketSnapshotPaths.includes(url.pathname)) {
+    try {
+      const snapshot = await createMarketSnapshotStore(snapshotStorage || await sharedMongoStorage()).get(url.pathname, url.searchParams);
+      if (snapshot?.data?.items?.length) return res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':snapshot.cacheControl}).end(JSON.stringify({...snapshot.data, snapshotAt:new Date(snapshot.savedAt).toISOString(), stale:snapshot.stale}));
+    } catch { /* Hanya gunakan snapshot yang lulus skema. */ }
+    return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
+  }
   if (process.env.VERCEL && req.method === 'GET' && ['/api/news','/api/crypto/markets','/api/crypto/bubbles','/api/futures/tickers','/api/pangan'].includes(url.pathname)) {
     try {
       const snapshot = await readOnlineSnapshot(snapshotStorage || await sharedMongoStorage(),url.pathname,url.searchParams);

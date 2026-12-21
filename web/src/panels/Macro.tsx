@@ -21,7 +21,7 @@ type Indicator = {
   verifiedAt?: string | null;
   change1d?: number | null;
 };
-type MacroData = { items: Indicator[]; note: string; rateComparison?: { differencePercent: number; warning: boolean; ecbDate: string; jisdorDate: string } | null };
+type MacroData = { items: Indicator[]; note: string; stale?: boolean; snapshotAt?: string; rateComparison?: { differencePercent: number; warning: boolean; ecbDate: string; jisdorDate: string } | null };
 export default function Macro({ compact = false }: { compact?: boolean }) {
   const [filter, setFilter] = useState<"all" | "up" | "down">("all");
   const data = useData<MacroData>("/api/macro", 300_000);
@@ -49,6 +49,7 @@ export default function Macro({ compact = false }: { compact?: boolean }) {
   );
   return (
     <Card freshness="makro" title="Makro">
+      {data.data?.stale && data.data.snapshotAt && <p className={`mb-3 ${muted}`}>Data per {new Date(data.data.snapshotAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB</p>}
       <p className={`mb-3 ${muted}`}>
         {data.data?.note || "Sumber dan tanggal tersedia pada setiap angka."}
       </p>
