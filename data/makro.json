@@ -3,13 +3,13 @@
     "id": "bi",
     "group": "Suku bunga",
     "label": "BI-Rate",
-    "value": 6,
-    "previous": 5.75,
+    "value": 6.25,
+    "previous": 6,
     "unit": "%",
-    "date": "2026-11-18",
+    "date": "2026-12-16",
     "source": "Bank Indonesia",
-    "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
-    "verifiedAt": "2026-11-21"
+    "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx",
+    "verifiedAt": "2026-12-21"
   },
   {
     "id": "fed",

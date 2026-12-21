@@ -179,6 +179,7 @@ export default function Market({
     30_000,
   );
   const scan = useData<Scan>("/api/futures/scan", 300_000);
+  const biRate = macro.data?.items.find((item) => item.id === "bi");
   const usd = tickers?.find((x) => x.key === "USD/IDR"),
     ihsg = tickers?.find((x) => x.key === "IHSG"),
     sbn = tickers?.find((x) => x.key === "SBN 10Y");
@@ -205,7 +206,9 @@ export default function Market({
         ) : (
           "memuat…"
         )}
-        ; BI-Rate 6% per 18 November 2026.
+        ; BI-Rate {biRate?.value != null
+          ? `${num(biRate.value)}% per ${new Date(`${biRate.date}T12:00:00+07:00`).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" })}`
+          : macro.data ? "belum tersedia" : "memuat…"}.
       </p>
       <div className="market-compact-grid">
         <section className="market-compact-panel market-stats">
