@@ -4,7 +4,7 @@ import { createScheduler } from "./lib/scheduler.js";
 import { refreshedGovernmentCommodities } from "./lib/government-commodities.js";
 import { civicMonitor } from "./lib/civic-monitor.js";
 import { canWrite, mutatingMethod } from "./lib/access.js";
-import { publicData } from "./lib/privacy.js";
+import { publicData, publicMarketData } from "./lib/privacy.js";
 import { timingSafeEqual } from "node:crypto";
 import {storageDriver, sharedMongoStorage} from "./lib/storage/index.js";
 import { listCivicIncidents } from "./lib/civic-incidents.js";
@@ -682,7 +682,7 @@ export async function handleRequest(req, res) {
     if (!privateAccess && req.method === 'GET' && url.pathname === '/api/citizen-evidence') data = {items:[],anonymous:true};
     else data = await handler(url.searchParams, body, { writable, privateAccess });
     if (!privateAccess && url.pathname === '/api/citizen-evidence' && req.method === 'POST') data = {items:[],anonymous:true};
-    if (!privateAccess) data = publicData(data);
+    if (!privateAccess) data = (req.method === 'GET' ? publicMarketData(url.pathname, data) : null) ?? publicData(data);
     const json = Buffer.from(JSON.stringify(data));
     const acceptsGzip = /(?:^|,)\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?(?:,|$))[^,]+)?(?:,|$)/i.test(req.headers["accept-encoding"] || "");
     const compressed = acceptsGzip && json.length > 1024;

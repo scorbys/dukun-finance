@@ -58,3 +58,32 @@ test('objek privat kosong tidak menyisakan jumlah baris dan epoch dibulatkan', (
   assert.deepEqual(output.items, []);
   assert.match(output.timestamp, /^\d{4}-\d{2}-\d{2}$/);
 });
+
+test('skema pasar hanya meneruskan simbol, angka, dan sektor yang dibatasi', async () => {
+  const {publicMarketData} = await import('../lib/privacy.js');
+  const result = publicMarketData('/api/stocks/snapshot',{sources:[{name:'@warga'}],items:[
+    {symbol:'BBCA',name:'kutipan rahasia @warga',sector:'Financials',price:9000,date:'2026-12-21',url:'https://x.com/warga/post',extra:'kutipan rahasia'},
+    {symbol:'@akun',price:3},{symbol:'THREADS',price:3},{symbol:'ABCD',sector:'kutipan rahasia',price:'@warga'},
+  ]});
+  assert.equal(result.items.length,2);
+  assert.equal(result.items[0].name,'BBCA');
+  assert.equal(result.items[0].price,9000);
+  assert.equal(result.items[1].price,null);
+  assert.equal(result.items[1].sector,'Tidak tersedia');
+  assert.doesNotMatch(JSON.stringify(result),/warga|kutipan|x\.com/);
+});
+
+test('skema makro memakai label tetap dan menolak teks terselubung', async () => {
+  const {publicMarketData} = await import('../lib/privacy.js');
+  const result = publicMarketData('/api/macro',{items:[
+    {id:'bi',label:'@warga',group:'kutipan rahasia',unit:'kutipan rahasia',value:6.25,previous:6,date:'2026-12-16',source:'Bank Indonesia',url:'https://www.bi.go.id/@warga'},
+    {id:'toString',value:1},{id:'@warga',value:1},
+  ],rateComparison:{differencePercent:1.5,warning:true,ecbDate:'@warga',jisdorDate:'2026-12-21',comment:'kutipan rahasia'}});
+  assert.equal(result.items.length,1);
+  assert.equal(result.items[0].label,'BI-Rate');
+  assert.equal(result.items[0].value,6.25);
+  assert.equal(result.items[0].url,'https://www.bi.go.id/');
+  assert.equal(result.rateComparison.ecbDate,null);
+  assert.doesNotMatch(JSON.stringify(result),/warga|kutipan/);
+  assert.equal(publicMarketData('/api/social',{}),null);
+});
