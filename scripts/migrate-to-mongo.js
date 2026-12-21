@@ -3,22 +3,22 @@ import '../lib/env.js';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createMongoStorage } from '../lib/storage/index.js';
-import { sealEvidence } from '../lib/evidence-crypto.js';
+import { sealEvidence, isSafeSealedEvidence } from '../lib/evidence-crypto.js';
+import { privateMarkers, countPrivateMatches } from './migration-privacy.js';
 
 const args = process.argv.slice(2);
 const mode = args.includes('--write') ? 'write' : 'dry-run';
-// Penulisan produksi tetap ditahan sampai audit sumber historis selesai.
-if (mode === 'write' && process.env.MONGODB_DB !== 'dukun_finance_test') {
-  console.error('Penulisan migrasi hanya tersedia untuk database uji selama audit privasi.');
+const database = process.env.MONGODB_DB || 'dukun_finance';
+if (mode === 'write' && database !== 'dukun_finance_test' && !(database === 'dukun_finance' && args.includes('--production') && process.env.MIGRATE_CONFIRM === 'dukun_finance')) {
+  console.error('Penulisan produksi memerlukan --production dan konfirmasi database.');
   process.exit(1);
 }
-if (args.some(arg => !['--write', '--dry-run'].includes(arg)) || (args.includes('--write') && args.includes('--dry-run'))) {
-  console.error('Gunakan --dry-run atau --write.'); process.exit(1);
+if (args.some(arg => !['--write', '--dry-run', '--production'].includes(arg)) || (args.includes('--write') && args.includes('--dry-run')) || (args.includes('--production') && (mode !== 'write' || database !== 'dukun_finance'))) {
+  console.error('Gunakan --dry-run, --write, atau --write --production untuk produksi.'); process.exit(1);
 }
 const files = [
   ['data/projection-report.json','projection_report','snapshot'],
   ['data/scenario-forecasts.json','scenario_forecasts','snapshot'],
-  ['.cache/scheduler-status.json','scheduler_status','snapshot'],
   ['.cache/jisdor-history.json','jisdor_history','snapshot'],
   ['.cache/ihsg-intraday.json','ihsg_intraday','snapshot'],
 ];
@@ -34,10 +34,8 @@ function add(collection,id,value) { if(typeof id!=='string' || !id || ['__proto_
 const evidence = await read('data/citizen-evidence.json');
 if (evidence !== null && !Array.isArray(evidence)) invalid++;
 if (Array.isArray(evidence)) {
-  if (mode === 'write') {
-    try { for (const row of evidence) { const sealed = sealEvidence(row); add('citizen_evidence', sealed.id, sealed); } }
-    catch { invalid++; }
-  } else { count += evidence.length; console.log(`Bukti warga: ${evidence.length} dokumen akan disegel sebelum migrasi.`); }
+  try { for (const row of evidence) { const sealed = sealEvidence(row); if (!isSafeSealedEvidence(sealed)) throw new Error('Segel tidak valid'); add('citizen_evidence', sealed.id, sealed); } }
+  catch { invalid++; }
 }
 for (const [file,collection,id] of files) { const value=await read(file); if(value!==null)add(collection,id,value); }
 for(const [file,collection] of [['.cache/stock-observed.json','stock_observations']]) {
@@ -53,9 +51,14 @@ for(const [directory,collection,pattern] of [['.cache/food-history','food_histor
     add(collection,id,value);
   }
 }
+const markers = privateMarkers(evidence);
+const matches = operations.reduce((total, item) => total + countPrivateMatches(item.value, markers), 0);
+for (const collection of [...new Set(operations.map(item => item.collection))].sort()) console.log(`${collection}: ${operations.filter(item => item.collection === collection).length}`);
+console.log(`Pemeriksaan nilai privat: ${matches} kecocokan.`);
 console.log(`${mode}: ${present} berkas terbaca, ${count} dokumen siap di-upsert, ${invalid} sumber atau ID tidak valid.`);
 console.log('Cache radar, sosial dan berita historis dikecualikan selama audit privasi.');
-if(invalid) { console.error('Dibatalkan sebelum koneksi atau penulisan.'); process.exitCode=1; }
+console.log('Status penjadwal lama dikecualikan karena dapat berisi pesan bebas.');
+if(invalid || matches) { console.error('Dibatalkan sebelum koneksi atau penulisan.'); process.exitCode=1; }
 else if(mode==='dry-run') console.log('Tidak ada koneksi atau penulisan. Tidak ada data yang diubah.');
 else {
   let storage;
