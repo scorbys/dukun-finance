@@ -11,7 +11,7 @@ Pemeriksaan 21 Desember 2026. RSS resmi yang tidak diblokir robots ditampilkan s
 | Tempo | Diizinkan — RSS publik, judul+tautan, keputusan pemilik 21 Des | [RSS](https://rss.tempo.co/bisnis), [robots](https://rss.tempo.co/robots.txt). |
 | BBC Indonesia | Diizinkan — RSS publik, judul+tautan, keputusan pemilik 21 Des | [RSS](https://feeds.bbci.co.uk/indonesia/rss.xml), [robots](https://feeds.bbci.co.uk/robots.txt). |
 | Bloomberg Technoz | Diizinkan — RSS publik, judul+tautan, keputusan pemilik 21 Des | [RSS](https://www.bloombergtechnoz.com/rss), [robots](https://www.bloombergtechnoz.com/robots.txt). |
-| CNBC Indonesia | Diizinkan — RSS publik, judul+tautan, keputusan pemilik 21 Des | [RSS](https://www.cnbcindonesia.com/market/rss), [robots](https://www.cnbcindonesia.com/robots.txt). |
+| CNBC Indonesia | Ditahan — feed menolak akses (403) | [RSS](https://www.cnbcindonesia.com/market/rss), [robots](https://www.cnbcindonesia.com/robots.txt). |
 | Katadata | Diizinkan — RSS publik, judul+tautan, keputusan pemilik 21 Des | [RSS](https://katadata.co.id/rss), [robots](https://katadata.co.id/robots.txt). |
 | Kompas | Ditahan | Feed resmi dan izin redistribusi belum terverifikasi. [Situs](https://www.kompas.com/). |
 | Kontan | Ditahan | Feed tidak berhasil diverifikasi dan izin belum terverifikasi. [Situs](https://www.kontan.co.id/). |

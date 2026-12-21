@@ -64,12 +64,13 @@ test('penerbit baru tetap dibatasi domain artikel aslinya', () => {
   assert.equal(sanitizePublicNews({items:[{...items[0],link:'https://news.google.com/articles/123'}]}).items.length,0);
 });
 
-test('sembilan sumber yang disetujui memakai tautan langsung dan nama penerbit', async () => {
+test('delapan sumber yang disetujui memakai tautan langsung dan nama penerbit', async () => {
   const result = await fetchPublicNews({fetchImpl:async url => {
     const source = PUBLIC_NEWS_FEEDS.find(entry => entry.feed === url);
     return feed(rss(item('Kabar ekonomi nasional',`https://${source.hosts[0]}/berita/123`)));
   }});
-  assert.equal(result.items.length,9);
+  assert.equal(result.items.length,8);
+  assert.ok(!PUBLIC_NEWS_FEEDS.some(source => source.source === 'CNBC Indonesia'));
   assert.deepEqual(new Set(result.items.map(row => row.source)),new Set(PUBLIC_NEWS_FEEDS.map(source => source.source)));
   assert.ok(result.items.every(row => Object.keys(row).sort().join(',') === 'link,publishedAt,source,title'));
   assert.ok(result.items.some(row => row.source === 'detikcom' && row.link.startsWith('https://news.detik.com/')));
