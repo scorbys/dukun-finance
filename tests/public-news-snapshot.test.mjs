@@ -10,25 +10,25 @@ test('snapshot hanya berasal dari RSS tetap dan berisi empat field', async () =>
   const calls = [];
   const result = await fetchPublicNews({fetchImpl:async (url,options) => {
     calls.push({url,options});
-    if (url !== 'https://rss.tempo.co/bisnis') return new Response('',{status:503});
-    return feed(rss(item('Pasar saham menguat','https://bisnis.tempo.co/read/123/berita','Mon, 21 Dec 2026 10:15:00 GMT','<description>kutipan warga sintetis @warga_sintetis</description>')));
+    if (url !== 'https://www.antaranews.com/rss/ekonomi.xml') return new Response('',{status:503});
+    return feed(rss(item('Pasar saham menguat','https://www.antaranews.com/berita/123/berita','Mon, 21 Dec 2026 10:15:00 GMT','<description>kutipan warga sintetis @warga_sintetis</description>')));
   }});
   assert.equal(calls.length,PUBLIC_NEWS_FEEDS.length);
   assert.ok(calls.every(call => call.options.redirect === 'error' && call.options.signal));
-  assert.deepEqual(result.items,[{title:'Pasar saham menguat',link:'https://bisnis.tempo.co/read/123/berita',publishedAt:Date.UTC(2026,11,21),source:'Tempo'}]);
+  assert.deepEqual(result.items,[{title:'Pasar saham menguat',link:'https://www.antaranews.com/berita/123/berita',publishedAt:Date.UTC(2026,11,21),source:'ANTARA'}]);
   assert.doesNotMatch(JSON.stringify(result),/kutipan warga sintetis|@warga_sintetis|description/);
   assert.deepEqual(sanitizePublicNews(result),result);
 });
 
 test('menolak URL di luar domain, parameter, kutipan, handle, dan data tambahan', () => {
-  const row = {source:'Tempo',title:'Berita pasar',link:'https://bisnis.tempo.co/read/1/berita',publishedAt:Date.UTC(2026,11,21)};
+  const row = {source:'ANTARA',title:'Berita pasar',link:'https://www.antaranews.com/berita/1/berita',publishedAt:Date.UTC(2026,11,21)};
   const input = {items:[
     {...row,private:'kutipan warga sintetis'},
     {...row,link:'https://tempo.co.example.org/read/1'},
     {...row,link:'http://bisnis.tempo.co/read/1'},
-    {...row,link:'https://bisnis.tempo.co/read/2?target=https://x.com/a/status/1'},
-    {...row,link:'https://bisnis.tempo.co/read/3',title:'kata @warga_sintetis'},
-    {...row,link:'https://bisnis.tempo.co/read/4',title:'&amp;quot;kata warga&amp;quot;'},
+    {...row,link:'https://www.antaranews.com/berita/2?target=https://x.com/a/status/1'},
+    {...row,link:'https://www.antaranews.com/berita/3',title:'kata @warga_sintetis'},
+    {...row,link:'https://www.antaranews.com/berita/4',title:'&amp;quot;kata warga&amp;quot;'},
     {...row,source:'Penerbit lain'},
   ]};
   assert.deepEqual(sanitizePublicNews(input),{items:[row]});
@@ -52,6 +52,6 @@ test('penerbit baru tetap dibatasi domain artikel aslinya', () => {
     {source:'detik.com',title:'Ekonomi Indonesia',link:'https://news.detik.com/berita/d-123/topik',publishedAt:at},
     {source:'Republika',title:'Ekonomi nasional',link:'https://ekonomi.republika.co.id/berita/123',publishedAt:at},
   ];
-  assert.equal(sanitizePublicNews({items}).items.length,4);
+  assert.equal(sanitizePublicNews({items}).items.length,1);
   assert.equal(sanitizePublicNews({items:[{...items[0],link:'https://news.google.com/articles/123'}]}).items.length,0);
 });
