@@ -8,6 +8,7 @@ import { publicData, publicMarketData } from "./lib/privacy.js";
 import { createRateLimiter } from "./lib/rate-limit.js";
 import { createPublicSnapshotStore } from "./lib/public-snapshot.js";
 import { loadPublicCurated, sanitizePublicCurated, curatedProjectionReport } from "./lib/public-curated.js";
+import { fetchPublicNews, sanitizePublicNews } from "./lib/public-news-snapshot.js";
 import { timingSafeEqual } from "node:crypto";
 import {storageDriver, sharedMongoStorage, createFileStorage} from "./lib/storage/index.js";
 import { listCivicIncidents } from "./lib/civic-incidents.js";
@@ -643,6 +644,14 @@ async function serveStatic(urlPath, res) {
 
 const rateFileStorage = createFileStorage();
 const marketSnapshotPaths = ['/api/macro', '/api/stocks/snapshot'];
+export function createNewsSnapshotStore(storage) {
+  return createPublicSnapshotStore({storage,routes:{'/api/news':{maxAgeSeconds:1800,staleSeconds:86400,sanitize:sanitizePublicNews}}});
+}
+export async function refreshPublicNewsSnapshot(storage, load = fetchPublicNews) {
+  const data = sanitizePublicNews(await load());
+  if (!data.items.length) throw new Error('Feed publik kosong');
+  return createNewsSnapshotStore(storage).put('/api/news',new URLSearchParams(),data);
+}
 const curatedSnapshotPath = '/api/curated-snapshot';
 export function createCuratedSnapshotStore(storage) {
   return createPublicSnapshotStore({storage,routes:{[curatedSnapshotPath]:{maxAgeSeconds:3600,staleSeconds:86400,sanitize:sanitizePublicCurated}}});
@@ -694,7 +703,7 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
   if (!local && url.pathname === '/api/watched-accounts') return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));
   // Statistik sosial dan radar dapat mengungkap kelompok kecil melalui selisih.
   // Tahan respons jarak jauh sampai agregasi berbasis aktor dan asal data tersedia.
-  if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto', '/api/scenario-forecasts/indicators', '/api/news', '/api/news/search', '/api/news/item', '/api/news/framing-text', '/api/news/market-events', '/api/news/market-study'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
+  if (!local && !(process.env.VERCEL && req.method === 'GET' && url.pathname === '/api/news') && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto', '/api/scenario-forecasts/indicators', '/api/news', '/api/news/search', '/api/news/item', '/api/news/framing-text', '/api/news/market-events', '/api/news/market-study'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
     return res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Fitur tersedia di versi lokal.'}));
   }
   if (url.pathname === '/api/cron' && req.method === 'GET') {
@@ -703,6 +712,7 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
     try {
       const storage = storageDriver() === 'mongo' ? await sharedMongoStorage() : null;
       if (storage) await refreshCuratedSnapshot(storage);
+      if (storage) await refreshPublicNewsSnapshot(storage).catch(() => {});
       const names = Object.keys(scheduler.snapshot());
       await Promise.all(names.map(name => scheduler.run(name)));
       const expiredEvidence = await purgeExpiredEvidence();
@@ -715,6 +725,13 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
     } catch { return res.writeHead(500, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Penjadwal gagal'})); }
   }
   if (['/api/access','/api/capabilities'].includes(url.pathname) && req.method === 'GET') return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ writable }));
+  if (process.env.VERCEL && req.method === 'GET' && url.pathname === '/api/news') {
+    try {
+      const snapshot = await createNewsSnapshotStore(snapshotStorage || await sharedMongoStorage()).get('/api/news',url.searchParams);
+      if (snapshot) return res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':snapshot.cacheControl}).end(JSON.stringify(snapshot.data));
+    } catch { /* Tidak memanggil sumber saat GET. */ }
+    return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
+  }
   if (!local && req.method === 'GET' && ['/api/scenario-forecasts','/api/projection-report'].includes(url.pathname)) {
     try {
       const storage = snapshotStorage || await sharedMongoStorage();

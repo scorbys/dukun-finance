@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fetchPublicNews, sanitizePublicNews} from '../lib/public-news-snapshot.js';
+
+const rss = body => `<rss><channel>${body}</channel></rss>`;
+const item = (title,link,date='Mon, 21 Dec 2026 10:15:00 GMT',extra='') => `<item><title>${title}</title><link>${link}</link><pubDate>${date}</pubDate>${extra}</item>`;
+function feed(xml) { return new Response(xml,{status:200,headers:{'content-type':'application/rss+xml'}}); }
+
+test('snapshot hanya berasal dari RSS tetap dan berisi empat field', async () => {
+  const calls = [];
+  const result = await fetchPublicNews({fetchImpl:async (url,options) => {
+    calls.push({url,options});
+    if (url !== 'https://rss.tempo.co/bisnis') return new Response('',{status:503});
+    return feed(rss(item('Pasar saham menguat','https://bisnis.tempo.co/read/123/berita','Mon, 21 Dec 2026 10:15:00 GMT','<description>kutipan warga sintetis @warga_sintetis</description>')));
+  }});
+  assert.equal(calls.length,5);
+  assert.ok(calls.every(call => call.options.redirect === 'error' && call.options.signal));
+  assert.deepEqual(result.items,[{title:'Pasar saham menguat',link:'https://bisnis.tempo.co/read/123/berita',publishedAt:Date.UTC(2026,11,21),source:'Tempo'}]);
+  assert.doesNotMatch(JSON.stringify(result),/kutipan warga sintetis|@warga_sintetis|description/);
+  assert.deepEqual(sanitizePublicNews(result),result);
+});
+
+test('menolak URL di luar domain, parameter, kutipan, handle, dan data tambahan', () => {
+  const row = {source:'Tempo',title:'Berita pasar',link:'https://bisnis.tempo.co/read/1/berita',publishedAt:Date.UTC(2026,11,21)};
+  const input = {items:[
+    {...row,private:'kutipan warga sintetis'},
+    {...row,link:'https://tempo.co.example.org/read/1'},
+    {...row,link:'http://bisnis.tempo.co/read/1'},
+    {...row,link:'https://bisnis.tempo.co/read/2?target=https://x.com/a/status/1'},
+    {...row,link:'https://bisnis.tempo.co/read/3',title:'kata @warga_sintetis'},
+    {...row,link:'https://bisnis.tempo.co/read/4',title:'&amp;quot;kata warga&amp;quot;'},
+    {...row,source:'Penerbit lain'},
+  ]};
+  assert.deepEqual(sanitizePublicNews(input),{items:[row]});
+});
+
+test('menolak respons terlalu besar dan redirect serta tidak memakai arsip', async () => {
+  await assert.rejects(fetchPublicNews({fetchImpl:async () => new Response('x'.repeat(300000))}),/tidak tersedia/);
+  await assert.rejects(fetchPublicNews({fetchImpl:async () => ({ok:true,redirected:true,url:'https://example.test',body:null})}),/tidak tersedia/);
+});
+
+test('batas waktu membatalkan pengambilan sumber', async () => {
+  await assert.rejects(fetchPublicNews({timeoutMs:15,fetchImpl:(_url,{signal}) => new Promise((resolve,reject) => signal.addEventListener('abort',() => reject(new Error('abort')),{once:true}))}),/tidak tersedia/);
+  await assert.rejects(fetchPublicNews({timeoutMs:15,fetchImpl:async () => new Response(new ReadableStream({pull() { return new Promise(() => {}); }}))}),/tidak tersedia/);
+});

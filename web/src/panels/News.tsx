@@ -11,9 +11,9 @@ export type Article = {
   source?: string;
   link?: string;
   publishedAt: number;
-  sentiment: number;
+  sentiment?: number;
   highImpact?: string[];
-  category: string;
+  category?: string;
   food?: boolean;
   sourceType?: string;
 };
@@ -54,10 +54,11 @@ export function ArticleList({ items }: { items: Article[] }) {
         <tbody>
           {items.map((item, i) => {
             const link = webLink(item.link);
+            const hasSentiment = typeof item.sentiment === "number" && Number.isFinite(item.sentiment);
             return (
               <ListRow
                 key={`${item.link || item.title}-${i}`}
-                title={`Sentimen judul ${sentimentName(item.sentiment)}; bukan prediksi harga`}
+                title={hasSentiment ? `Sentimen judul ${sentimentName(item.sentiment!)}; bukan prediksi harga` : undefined}
                 onOpen={() => location.assign(newsPath(item))}
               >
                 <td
@@ -72,9 +73,9 @@ export function ArticleList({ items }: { items: Article[] }) {
                     className={`${muted} mt-1 flex flex-wrap items-center gap-x-2 gap-y-1`}
                   >
                     <span>{item.source || "Media"}</span>{item.source?.startsWith('GDELT ·') && <a href="https://www.gdeltproject.org/" target="_blank" rel="noreferrer" className="underline">Data oleh GDELT Project</a>}{item.sourceType === "riset_investigasi" && <span className="rounded border border-blue-400 px-1 text-blue-500">Riset & investigasi · temuan bukan putusan resmi</span>}
-                    <span className="rounded border border-current px-1">
-                      {item.food ? (/\b(harga|pangan)\b/i.test(item.title) && /\b(naik|melonjak|melambung|mahal)\b/i.test(item.title) && !/\b(tak|tidak|belum|bukan)\s+(?:\w+\s+){0,2}(naik|melonjak|melambung|mahal)\b/i.test(item.title) ? 'Tekanan harga ▲' : 'Berita pangan') : <Sentiment score={item.sentiment} />}
-                    </span>
+                    {(item.food || hasSentiment) && <span className="rounded border border-current px-1">
+                      {item.food ? (/\b(harga|pangan)\b/i.test(item.title) && /\b(naik|melonjak|melambung|mahal)\b/i.test(item.title) && !/\b(tak|tidak|belum|bukan)\s+(?:\w+\s+){0,2}(naik|melonjak|melambung|mahal)\b/i.test(item.title) ? 'Tekanan harga ▲' : 'Berita pangan') : <Sentiment score={item.sentiment!} />}
+                    </span>}
                     {Boolean(item.highImpact?.length) && (
                       <span className="rounded border border-[var(--line-hair)] px-1 text-[10px] text-[var(--text-secondary)]">
                         BERDAMPAK TINGGI
@@ -116,6 +117,7 @@ export default function NewsPage() {
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
   const items = useMemo(() => feed.data?.items ?? [], [feed.data?.items]);
+  const limitedFeed = items.length > 0 && items.every(item => item.category === undefined && item.sentiment === undefined && item.highImpact === undefined && item.food === undefined);
   const mediaOptions = useMemo(
     () =>
       [
@@ -132,7 +134,7 @@ export default function NewsPage() {
       (item) =>
         (!category || item.category === category) &&
         (!media || item.source === media) &&
-        (!sentiment || sentimentName(item.sentiment) === sentiment) &&
+        (!sentiment || (typeof item.sentiment === "number" && Number.isFinite(item.sentiment) && sentimentName(item.sentiment) === sentiment)) &&
         (!impact || !!item.highImpact?.length) &&
         (!search.trim() ||
           `${item.title} ${item.source || ""}`
@@ -156,11 +158,11 @@ export default function NewsPage() {
   }
   return (
     <div className="grid gap-5">
-      {items.some((item) => sentimentName(item.sentiment) !== "netral") && (
+      {items.some((item) => typeof item.sentiment === "number" && Number.isFinite(item.sentiment) && sentimentName(item.sentiment) !== "netral") && (
         <Card freshness="berita" title="Ringkasan sentimen per kategori">
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {categories.map((name) => {
-              const subset = items.filter((item) => item.category === name);
+              const subset = items.filter((item): item is Article & {sentiment:number} => item.category === name && typeof item.sentiment === "number" && Number.isFinite(item.sentiment));
               const mean = subset.length
                 ? subset.reduce((sum, item) => sum + item.sentiment, 0) /
                   subset.length
@@ -190,7 +192,7 @@ export default function NewsPage() {
       )}
       <Card freshness="berita" title="Semua berita">
         <div className="mb-4 flex flex-wrap gap-2">
-          <FieldSelect
+          {!limitedFeed && <FieldSelect
             title="Kategori berita"
             value={category}
             onChange={setCategory}
@@ -198,7 +200,7 @@ export default function NewsPage() {
               ["", "Semua kategori"],
               ...categories.map((v): [string, string] => [v, v]),
             ]}
-          />
+          />}
           <FieldSelect
             title="Media"
             value={media}
@@ -208,7 +210,7 @@ export default function NewsPage() {
               ...mediaOptions.map((v): [string, string] => [v, v]),
             ]}
           />
-          <FieldSelect
+          {!limitedFeed && <FieldSelect
             title="Sentimen"
             value={sentiment}
             onChange={setSentiment}
@@ -218,7 +220,7 @@ export default function NewsPage() {
               ["negatif", "Negatif"],
               ["netral", "Netral"],
             ]}
-          />
+          />}
           <FieldSelect
             title="Urutkan berita"
             value={sortOrder}
@@ -228,14 +230,14 @@ export default function NewsPage() {
               ["oldest", "Terlama"],
             ]}
           />
-          <label className="flex items-center gap-2 text-sm">
+          {!limitedFeed && <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               checked={impact}
               onChange={(e) => setImpact(e.target.checked)}
             />{" "}
             Berdampak tinggi
-          </label>
+          </label>}
           <input
             aria-label="Cari berita"
             className={control}
