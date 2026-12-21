@@ -5,8 +5,9 @@ import { refreshedGovernmentCommodities } from "./lib/government-commodities.js"
 import { civicMonitor } from "./lib/civic-monitor.js";
 import { canWrite, mutatingMethod } from "./lib/access.js";
 import { publicData, publicMarketData } from "./lib/privacy.js";
+import { createRateLimiter } from "./lib/rate-limit.js";
 import { timingSafeEqual } from "node:crypto";
-import {storageDriver, sharedMongoStorage} from "./lib/storage/index.js";
+import {storageDriver, sharedMongoStorage, createFileStorage} from "./lib/storage/index.js";
 import { listCivicIncidents } from "./lib/civic-incidents.js";
 import "./lib/env.js";
 import { readFoodHistoryAsync } from "./lib/food-history.js";
@@ -638,6 +639,7 @@ async function serveStatic(urlPath, res) {
   }
 }
 
+const rateFileStorage = createFileStorage();
 export async function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   const local = !process.env.VERCEL && canWrite(req.socket?.remoteAddress);
@@ -646,6 +648,16 @@ export async function handleRequest(req, res) {
   const matched = Boolean(configured && Buffer.byteLength(configured) === Buffer.byteLength(supplied) && timingSafeEqual(Buffer.from(configured), Buffer.from(supplied)));
   const writable = matched || local;
   const privateAccess = local;
+  if (!local && mutatingMethod(req.method)) {
+    try {
+      const storage = storageDriver() === 'mongo' ? await sharedMongoStorage() : rateFileStorage;
+      const address = process.env.VERCEL ? String(req.headers['x-vercel-forwarded-for'] || '').split(',')[0].trim() : req.socket?.remoteAddress;
+      const result = await createRateLimiter({storage,key:configured})(address);
+      if (!result.allowed) return res.writeHead(429, {'Content-Type':'application/json','Cache-Control':'no-store','Retry-After':String(result.retryAfter)}).end(JSON.stringify({error:'Terlalu banyak permintaan'}));
+    } catch {
+      return res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Layanan sementara tidak tersedia'}));
+    }
+  }
   if (!local && url.pathname === '/api/watched-accounts') return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));
   // Statistik sosial dan radar dapat mengungkap kelompok kecil melalui selisih.
   // Tahan respons jarak jauh sampai agregasi berbasis aktor dan asal data tersedia.

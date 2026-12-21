@@ -7,6 +7,7 @@ import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { MongoMemoryServer } from 'mongodb-memory-server';
+import { MongoClient } from 'mongodb';
 import { createMongoStorage } from '../lib/storage/index.js';
 
 test('Mongo: penyimpanan dan cache bertahan setelah proses dimulai ulang', { timeout: 120000 }, async t => {
@@ -18,6 +19,13 @@ test('Mongo: penyimpanan dan cache bertahan setelah proses dimulai ulang', { tim
   const directory = await mkdtemp(path.join(os.tmpdir(), 'dukun-cache-test-'));
   try {
     storage = await createMongoStorage({ uri, database: 'dukun_finance_test' });
+    await storage.update('cache','rate_test',() => ({savedAt:1_800_000_000_000,count:1}));
+    const inspector = new MongoClient(uri);
+    try {
+      await inspector.connect();
+      const doc = await inspector.db('dukun_finance_test').collection('cache').findOne({_id:'rate_test'});
+      assert.equal(doc.expiresAt.getTime(),1_800_000_000_000 + 86400000);
+    } finally { await inspector.close(); }
     await Promise.all(Array.from({length: 20}, () => storage.update('arsip', 'counter', value => (value ?? 0) + 1)));
     assert.equal(await storage.get('arsip', 'counter'), 20);
     await storage.put('arsip', 'a', { type: 'x' });
