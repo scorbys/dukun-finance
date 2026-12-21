@@ -15,6 +15,13 @@ test('pasar dibatasi skema, domain gambar, dan jumlah data', () => {
   assert.throws(() => sanitizeCryptoMarkets({}));
 });
 
+test('sparkline besar dibatasi dan stabil saat disanitasi ulang', () => {
+  const result = sanitizeCryptoMarkets(Array.from({length:100},(_,i) => ({...market,id:`coin${i}`,sparkline_in_7d:{price:Array.from({length:168},(_,j)=>j+0.123456789)}})));
+  assert.ok(result.every(row => row.sparkline_in_7d.price.length <= 48));
+  assert.deepEqual(sanitizeCryptoMarkets(result),result);
+  assert.ok(Buffer.byteLength(JSON.stringify(result)) < 200000);
+});
+
 test('gelembung hanya memakai kode kontrak Gate dan angka pasar', () => {
   const result = buildCryptoBubbles([market],[{contract:'BTC_USDT',note:'@warga'},{contract:'BTC_USDT@warga'}],123);
   assert.equal(result.coins[0].hasPerp,true);

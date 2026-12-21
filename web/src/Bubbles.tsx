@@ -547,7 +547,7 @@ export default function Bubbles({
     const controller = new AbortController();
     const timeout = window.setTimeout(() => { controller.abort(); setStatus("error"); }, 15000);
     fetch(
-      version ? `/api/crypto/bubbles?t=${Date.now()}` : "/api/crypto/bubbles",
+      "/api/crypto/bubbles",
       { signal: controller.signal },
     )
       .then(async (response) => {

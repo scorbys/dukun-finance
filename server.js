@@ -9,6 +9,8 @@ import { createRateLimiter } from "./lib/rate-limit.js";
 import { createPublicSnapshotStore } from "./lib/public-snapshot.js";
 import { loadPublicCurated, sanitizePublicCurated, curatedProjectionReport } from "./lib/public-curated.js";
 import { fetchPublicNews, sanitizePublicNews } from "./lib/public-news-snapshot.js";
+import { createOnlineDispatcher, readOnlineSnapshot } from "./lib/online-dispatch.js";
+import { readDispatcherSnapshot } from "./lib/cron-dispatcher.js";
 import { timingSafeEqual } from "node:crypto";
 import {storageDriver, sharedMongoStorage, createFileStorage} from "./lib/storage/index.js";
 import { listCivicIncidents } from "./lib/civic-incidents.js";
@@ -24,7 +26,7 @@ import { recordedStockCandles } from "./lib/stock-observations.js";
 import { recordProjection, evaluateAsset, reportProjection, pendingAssets } from "./lib/projection-report.js";
 import { jisdor, compareRates } from "./lib/jisdor.js";
 import { readAccountsAsync, mutateAccountsAsync } from './lib/watched-accounts.js';
-import { readEvidenceAsync, mutateEvidenceAsync, purgeExpiredEvidence, comparisons, foodClaims } from './lib/citizen-evidence.js';
+import { readEvidenceAsync, mutateEvidenceAsync, comparisons, foodClaims } from './lib/citizen-evidence.js';
 import { policyFeed } from "./lib/policy-feed.js";
 import { extractArticle } from "./lib/article-extract.js";
 import { eventStudy } from "./lib/event-study.js";
@@ -710,32 +712,29 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
     const expected = String(process.env.CRON_SECRET || ''), received = String(req.headers.authorization || '').replace(/^Bearer /, '');
     if (!expected || Buffer.byteLength(expected) !== Buffer.byteLength(received) || !timingSafeEqual(Buffer.from(expected),Buffer.from(received))) return res.writeHead(401, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Tidak diizinkan'}));
     try {
-      const storage = storageDriver() === 'mongo' ? await sharedMongoStorage() : null;
-      if (storage) await refreshCuratedSnapshot(storage);
-      if (storage) await refreshPublicNewsSnapshot(storage).catch(() => {});
-      const names = Object.keys(scheduler.snapshot());
-      await Promise.all(names.map(name => scheduler.run(name)));
-      const expiredEvidence = await purgeExpiredEvidence();
-      const states = scheduler.snapshot();
-      if (storage) {
-        await storage.put('scheduler_status','snapshot',states);
-        await refreshPublicMarketSnapshots(storage);
-      }
-      return res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({ok:true,expiredEvidence,failed:Object.values(states).filter(state=>state.status==='gagal').length}));
+      const storage = snapshotStorage || (storageDriver() === 'mongo' ? await sharedMongoStorage() : null);
+      if (!storage) throw new Error('Mongo diperlukan');
+      const result = await createOnlineDispatcher(storage)();
+      return res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({ok:true,...result}));
     } catch { return res.writeHead(500, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Penjadwal gagal'})); }
   }
   if (['/api/access','/api/capabilities'].includes(url.pathname) && req.method === 'GET') return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ writable }));
-  if (process.env.VERCEL && req.method === 'GET' && url.pathname === '/api/news') {
+  if (process.env.VERCEL && req.method === 'GET' && ['/api/news','/api/crypto/markets','/api/crypto/bubbles','/api/futures/tickers','/api/pangan'].includes(url.pathname)) {
     try {
-      const snapshot = await createNewsSnapshotStore(snapshotStorage || await sharedMongoStorage()).get('/api/news',url.searchParams);
+      const snapshot = await readOnlineSnapshot(snapshotStorage || await sharedMongoStorage(),url.pathname,url.searchParams);
       if (snapshot) return res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':snapshot.cacheControl}).end(JSON.stringify(snapshot.data));
-    } catch { /* Tidak memanggil sumber saat GET. */ }
+    } catch { /* Data belum tersedia. GET tidak memanggil sumber. */ }
     return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
   }
   if (!local && req.method === 'GET' && ['/api/scenario-forecasts','/api/projection-report'].includes(url.pathname)) {
     try {
       const storage = snapshotStorage || await sharedMongoStorage();
-      const snapshot = await createCuratedSnapshotStore(storage).get(curatedSnapshotPath);
+      let snapshot = await createCuratedSnapshotStore(storage).get(curatedSnapshotPath);
+      if (!snapshot) {
+        const record = await readDispatcherSnapshot(storage,'kurasi');
+        const age = Date.now() - record?.savedAt;
+        if (Number.isFinite(age) && age >= 0 && age < 172800000) snapshot = {data:sanitizePublicCurated(record.value),cacheControl:`public, s-maxage=${Math.max(0,3600-Math.floor(age/1000))}, stale-while-revalidate=86400`};
+      }
       if (snapshot) {
         let data = snapshot.data.scenarios;
         if (url.pathname === '/api/projection-report') {
@@ -747,13 +746,6 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
         return res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':snapshot.cacheControl}).end(JSON.stringify(data));
       }
     } catch { /* Data belum tersedia atau belum lolos audit. */ }
-    return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
-  }
-  if (process.env.VERCEL && req.method === 'GET' && marketSnapshotPaths.includes(url.pathname)) {
-    try {
-      const snapshot = await createMarketSnapshotStore(await sharedMongoStorage()).get(url.pathname,url.searchParams);
-      if (snapshot) return res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':snapshot.cacheControl}).end(JSON.stringify(snapshot.data));
-    } catch { /* Cache tidak tersedia, tidak memanggil sumber saat GET. */ }
     return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
   }
   // Di Vercel, rute yang belum memiliki snapshot tidak boleh memicu fetch,
