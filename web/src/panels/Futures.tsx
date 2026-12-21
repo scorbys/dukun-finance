@@ -28,6 +28,17 @@ const Candles = lazy(() =>
   import("../Candles").then((module) => ({ default: module.Candles })),
 );
 
+type FuturesTickers = {
+  generatedAt: number;
+  tickers: {
+    contract: string;
+    last: number;
+    changePercentage: number | null;
+    volume24hQuote: number | null;
+    fundingRate: number | null;
+  }[];
+};
+
 type FuturesDetail = {
   tickSize?: number;
   setup?: Setup;
@@ -51,6 +62,7 @@ export default function Futures() {
     `/api/futures/scan${scanTime ? `?t=${scanTime}` : ""}`,
     300_000,
   );
+  const tickers = useData<FuturesTickers>("/api/futures/tickers", 300_000);
   const eligible =
     scan.data?.setups.filter(
       (row) =>
@@ -81,6 +93,31 @@ export default function Futures() {
   const regime = scan.data?.regime;
   const overview = useData<{ tickers: { key: string; change1d?: number | null; source?: string }[] }>("/api/overview", 30_000);
   const bitcoin = overview.data?.tickers.find(item => item.key === "Bitcoin");
+  if (!scan.data && tickers.data) {
+    return (
+      <div className={rows}>
+        <Card title="Harga futures Gate.io · USDT">
+          <p className={`${muted} mb-4`}>
+            Data pasar terakhir dari Gate.io · diperbarui {new Date(tickers.data.generatedAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })} WIB.
+            Pemindaian setup dan analisis tersedia di versi lokal.
+          </p>
+          {tickers.data.tickers.length ? (
+            <Table headers={["Kontrak", "Harga", "Perubahan 24 jam", "Volume 24 jam (USDT)", "Pendanaan"]}>
+              {tickers.data.tickers.map((item) => (
+                <ListRow key={item.contract} sortValues={[item.contract, item.last, item.changePercentage, item.volume24hQuote, item.fundingRate]}>
+                  <td>{item.contract.replace("_", "/")}</td>
+                  <td>{price(item.last)}</td>
+                  <td><Change value={item.changePercentage} period="dalam 24 jam · Gate.io" /></td>
+                  <td>{num(item.volume24hQuote)}</td>
+                  <td>{pct(item.fundingRate === null ? null : item.fundingRate * 100)}</td>
+                </ListRow>
+              ))}
+            </Table>
+          ) : <Status empty="Belum ada ticker futures." />}
+        </Card>
+      </div>
+    );
+  }
   return (
     <div className={rows}>
       <Card title="Rezim pasar · BTC">
