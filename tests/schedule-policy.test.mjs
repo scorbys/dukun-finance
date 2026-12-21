@@ -27,6 +27,15 @@ test('saham hanya pada sesi bursa WIB, termasuk istirahat dan akhir pekan', () =
   assert.equal(jobIsDue(job('saham'), {}, Date.parse('2026-12-26T03:00:00Z')), false);
 });
 
+test('penutupan diproses sekali per hari bursa dan tidak pada akhir pekan', () => {
+  const close={name:'saham-close',marketClose:true,intervalMs:86400000};
+  const time=Date.parse('2026-12-21T09:00:00Z');
+  assert.equal(jobIsDue(close,{},time-1),false);
+  assert.equal(jobIsDue(close,{},time),true);
+  assert.equal(jobIsDue(close,{lastRun:time},time+3600000),false);
+  assert.equal(jobIsDue(close,{},Date.parse('2026-12-26T09:00:00Z')),false);
+});
+
 test('kegagalan menunggu interval dan jam mundur tidak mengunci penjadwal', () => {
   assert.equal(jobIsDue(job('kripto'), { lastRun: monday, lastSuccess: monday - 86_400_000 }, monday + 1000), false);
   assert.equal(jobIsDue(job('kripto'), { lastRun: monday + 60_000 }, monday), true);

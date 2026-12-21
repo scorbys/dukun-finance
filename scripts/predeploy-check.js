@@ -17,7 +17,7 @@ console.log('Nilai dan ketersediaan env tidak diperiksa.');
 
 const env = { PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, LANG: process.env.LANG, TZ: 'Asia/Jakarta', STORAGE_DRIVER: 'file', THREADS_ENABLED: '0', NODE_OPTIONS: `--require=${resolve('scripts/predeploy-no-env.cjs')}` };
 for (const key of Object.keys(env)) if (env[key] === undefined) delete env[key];
-const tests = ['public-news-snapshot','public-food-snapshot','public-crypto-runner','public-crypto-snapshot','public-curated','online-dispatch','cron-dispatcher','schedule-policy','privacy-filter','privacy-all-get','privacy-t','public-snapshot','rate-limit'].map(name => `tests/${name}.test.mjs`);
+const tests = ['public-news-snapshot','public-food-snapshot','public-crypto-runner','public-crypto-snapshot','public-market-runner','market-snapshot-handler','public-curated','online-dispatch','cron-dispatcher','schedule-policy','privacy-filter','privacy-all-get','privacy-t','public-snapshot','rate-limit'].map(name => `tests/${name}.test.mjs`);
 tests.push('tests/evidence-retention.test.js');
 for (const [command, args] of [[process.execPath, ['--test', ...tests]], ['npm', ['run', 'lint']], ['npm', ['run', 'build']]]) {
   const result = spawnSync(command, args, { env, stdio: 'inherit' });

@@ -33,6 +33,10 @@ test('cron menyiapkan snapshot dengan skema, GET Vercel gagal tertutup ketika Mo
         await handleRequest(req,response,{snapshotStorage:storage});assert.equal(status,200);assert.match(headers['Cache-Control'],/s-maxage=/);
         const data=JSON.parse(body);assert.ok(data.snapshotAt);assert.equal(data.stale,false);assert.doesNotMatch(body,/@contoh|private/);
       }
+      for (const record of records.values()) record.savedAt-=5000;
+      records.set('dispatcher_v1',{snapshots:{makro:{savedAt:Date.now(),value:{items:[{id:'bi',value:7,private:'@warga'}]}}}});
+      req.url='/api/macro';let updated;const response={writeHead(n,h){status=n;headers=h;return this},end(v){updated=v;return this}};
+      await handleRequest(req,response,{snapshotStorage:storage});assert.equal(status,200);assert.equal(JSON.parse(updated).items[0].value,7);assert.doesNotMatch(updated,/@warga|private/);
       req.url='/api/macro?x=1';await handleRequest(req,res,{snapshotStorage:storage});assert.equal(status,503);`;
     const result=spawnSync(process.execPath,['--input-type=module','-e',script],{
       cwd:directory,env:{PATH:process.env.PATH,HOME:process.env.HOME,STORAGE_DRIVER:'mongo',VERCEL:'1',MONGODB_URI:'invalid',THREADS_ENABLED:'0'},timeout:10000,

@@ -722,7 +722,10 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
   if (['/api/access','/api/capabilities'].includes(url.pathname) && req.method === 'GET') return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ writable }));
   if (process.env.VERCEL && req.method === 'GET' && marketSnapshotPaths.includes(url.pathname)) {
     try {
-      const snapshot = await createMarketSnapshotStore(snapshotStorage || await sharedMongoStorage()).get(url.pathname, url.searchParams);
+      const storage = snapshotStorage || await sharedMongoStorage();
+      const oldSnapshot = await createMarketSnapshotStore(storage).get(url.pathname, url.searchParams);
+      const updated = await readOnlineSnapshot(storage,url.pathname,url.searchParams);
+      const snapshot = updated?.savedAt > (oldSnapshot?.savedAt || 0) ? updated : oldSnapshot;
       if (snapshot?.data?.items?.length) return res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':snapshot.cacheControl}).end(JSON.stringify({...snapshot.data, snapshotAt:new Date(snapshot.savedAt).toISOString(), stale:snapshot.stale}));
     } catch { /* Hanya gunakan snapshot yang lulus skema. */ }
     return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
