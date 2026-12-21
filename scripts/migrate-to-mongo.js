@@ -18,7 +18,6 @@ if (args.some(arg => !['--write', '--dry-run'].includes(arg)) || (args.includes(
 const files = [
   ['data/projection-report.json','projection_report','snapshot'],
   ['data/scenario-forecasts.json','scenario_forecasts','snapshot'],
-  ['.cache/issue-radar.json','issue_radar','snapshot'],
   ['.cache/scheduler-status.json','scheduler_status','snapshot'],
   ['.cache/jisdor-history.json','jisdor_history','snapshot'],
   ['.cache/ihsg-intraday.json','ihsg_intraday','snapshot'],
@@ -45,7 +44,8 @@ for(const [file,collection] of [['data/news-index.json','news_index'],['.cache/s
   const value=await read(file);
   if(value!==null) { if(!value || typeof value!=='object' || Array.isArray(value)) invalid++; else for(const [id,item] of Object.entries(value)) add(collection,id,item); }
 }
-for(const [directory,collection,pattern] of [['.cache/news-items','news_items',/^[a-f0-9]{20}\.json$/],['.cache/food-history','food_history',/^[a-f0-9]{64}\.json$/],['.cache/social-daily','social_daily',/^[a-f0-9]{64}\.json$/],['.cache/idx-history','idx_history',/^[A-Z0-9]{1,12}\.json$/]]) {
+// Radar dan cache sosial lama dikecualikan: skemanya belum menjamin agregasi aman.
+for(const [directory,collection,pattern] of [['.cache/news-items','news_items',/^[a-f0-9]{20}\.json$/],['.cache/food-history','food_history',/^[a-f0-9]{64}\.json$/],['.cache/idx-history','idx_history',/^[A-Z0-9]{1,12}\.json$/]]) {
   let names=[]; try {names=await readdir(directory)} catch(error){if(error.code!=='ENOENT')invalid++}
   for(const name of names.filter(name=>pattern.test(name))) {
     const value=await read(path.join(directory,name)); if(value===null)continue;
@@ -54,6 +54,7 @@ for(const [directory,collection,pattern] of [['.cache/news-items','news_items',/
   }
 }
 console.log(`${mode}: ${present} berkas terbaca, ${count} dokumen siap di-upsert, ${invalid} sumber atau ID tidak valid.`);
+console.log('Cache radar dan sosial historis dikecualikan selama audit privasi.');
 if(invalid) { console.error('Dibatalkan sebelum koneksi atau penulisan.'); process.exitCode=1; }
 else if(mode==='dry-run') console.log('Tidak ada koneksi atau penulisan. Tidak ada data yang diubah.');
 else {
