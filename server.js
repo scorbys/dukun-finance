@@ -695,7 +695,7 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
   // Statistik sosial dan radar dapat mengungkap kelompok kecil melalui selisih.
   // Tahan respons jarak jauh sampai agregasi berbasis aktor dan asal data tersedia.
   if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto', '/api/scenario-forecasts/indicators', '/api/news', '/api/news/search', '/api/news/item', '/api/news/framing-text', '/api/news/market-events', '/api/news/market-study'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
-    return res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Layanan sementara tidak tersedia selama pembaruan privasi.'}));
+    return res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Fitur tersedia di versi lokal.'}));
   }
   if (url.pathname === '/api/cron' && req.method === 'GET') {
     const expected = String(process.env.CRON_SECRET || ''), received = String(req.headers.authorization || '').replace(/^Bearer /, '');
@@ -742,7 +742,7 @@ export async function handleRequest(req, res, { snapshotStorage } = {}) {
   // Di Vercel, rute yang belum memiliki snapshot tidak boleh memicu fetch,
   // analisis, atau penulisan saat dikunjungi. Aktifkan setelah skema siap.
   if (process.env.VERCEL && req.method === 'GET' && url.pathname !== '/api/citizen-evidence' && url.pathname.startsWith('/api/') && routes[`GET ${url.pathname}`]) {
-    return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
+    return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Fitur tersedia di versi lokal'}));
   }
   if (mutatingMethod(req.method) && !writable && !(req.method === 'POST' && url.pathname === '/api/chat')) return res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ error: 'Mode baca-saja: hanya bisa menyimpan dari Mac utama.' }));
   const handler = routes[`${req.method} ${url.pathname}`];

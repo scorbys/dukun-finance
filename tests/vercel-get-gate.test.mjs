@@ -12,11 +12,11 @@ test('GET Vercel tanpa snapshot gagal tertutup tanpa memanggil sumber atau anali
     const {handleRequest,routes} = await import(${JSON.stringify(moduleUrl)});
     async function get(url) {
       const req=Readable.from([]); Object.assign(req,{url,method:'GET',headers:{host:'example.test'},socket:{remoteAddress:'192.0.2.10'}});
-      let status, headers; const res={writeHead(n,h){status=n;headers=h;return this;},end(){return this;}};
-      await handleRequest(req,res,{snapshotStorage:{async get(){return null},async put(){}}}); return {status,headers};
+      let status, headers, body; const res={writeHead(n,h){status=n;headers=h;return this;},end(value){body=value;return this;}};
+      await handleRequest(req,res,{snapshotStorage:{async get(){return null},async put(){}}}); return {status,headers,body};
     }
     for (const url of ['/api/overview','/api/futures/scan','/api/stocks/signals/scan','/api/events/market-study']) {
-      const response=await get(url); assert.equal(response.status,503,url); assert.equal(response.headers['Cache-Control'],'no-store');
+      const response=await get(url); assert.equal(response.status,503,url); assert.equal(response.headers['Cache-Control'],'no-store'); assert.match(response.body,/tersedia di versi lokal/);
     }
     for (const route of Object.keys(routes).filter(key=>key.startsWith('GET /api/'))) {
       const url=route.slice(4);
