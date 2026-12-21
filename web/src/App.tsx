@@ -230,7 +230,7 @@ export default function App() {
         navigate={navigate}
       />
       <main>
-        <div data-readonly-only role="status" className="border-b border-[var(--line-hair)] bg-[var(--bg-raised)] px-4 py-2 text-sm">Mode baca-saja. <button type="button" className="underline" onClick={() => { const token = prompt("Token pengelola (berlaku untuk tab ini):"); if (token) { sessionStorage.setItem("admin-token", token); location.reload(); } }}>Masukkan token</button></div>
+        {!isLocalhost && <div data-readonly-only role="status" className="border-b border-[var(--line-hair)] bg-[var(--bg-raised)] px-4 py-2 text-sm">Mode baca-saja. <button type="button" className="underline" onClick={() => { const token = prompt("Token pengelola (berlaku untuk tab ini):"); if (token) { sessionStorage.setItem("admin-token", token); location.reload(); } }}>Masukkan token</button></div>}
         {showSessionToken && <div className="border-b border-[var(--line-hair)] bg-[var(--bg-raised)] px-4 py-2 text-right text-sm"><button type="button" className="underline" onClick={() => { sessionStorage.removeItem("admin-token"); location.reload(); }}>Hapus token sesi</button></div>}
         <Topbar
           title={uiDemo ? "Komponen UI" : [selected.group.label, selected.item?.label === selected.group.label ? undefined : selected.item?.label, (detail?.kind === "berita" ? "Detail berita" : detail?.symbol)].filter(Boolean).join(" / ")}

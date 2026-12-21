@@ -644,7 +644,7 @@ export async function handleRequest(req, res) {
   const supplied = String(req.headers['x-admin-token'] || '');
   const configured = String(process.env.ADMIN_TOKEN || '');
   const matched = Boolean(configured && Buffer.byteLength(configured) === Buffer.byteLength(supplied) && timingSafeEqual(Buffer.from(configured), Buffer.from(supplied)));
-  const writable = matched || (local && !configured);
+  const writable = matched || local;
   const privateAccess = local;
   if (!local && url.pathname === '/api/watched-accounts') return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));
   // Statistik sosial dan radar dapat mengungkap kelompok kecil melalui selisih.
