@@ -6,6 +6,7 @@ import { civicMonitor } from "./lib/civic-monitor.js";
 import { canWrite, mutatingMethod } from "./lib/access.js";
 import { publicData, publicMarketData } from "./lib/privacy.js";
 import { createRateLimiter } from "./lib/rate-limit.js";
+import { createPublicSnapshotStore } from "./lib/public-snapshot.js";
 import { timingSafeEqual } from "node:crypto";
 import {storageDriver, sharedMongoStorage, createFileStorage} from "./lib/storage/index.js";
 import { listCivicIncidents } from "./lib/civic-incidents.js";
@@ -640,6 +641,30 @@ async function serveStatic(urlPath, res) {
 }
 
 const rateFileStorage = createFileStorage();
+const marketSnapshotPaths = ['/api/macro', '/api/stocks/snapshot'];
+export function createMarketSnapshotStore(storage) {
+  return createPublicSnapshotStore({storage,routes:Object.fromEntries(marketSnapshotPaths.map(route => [route, {
+    maxAgeSeconds:route === '/api/macro' ? 3600 : 900,
+    staleSeconds:86400,
+    sanitize:value => publicMarketData(route,value),
+  }]))});
+}
+
+// Hanya dipanggil penjadwal, tidak pernah sebagai fallback pada permintaan GET.
+export async function refreshPublicMarketSnapshots(storage, handlers = routes) {
+  const snapshots = createMarketSnapshotStore(storage);
+  const result = {};
+  for (const route of marketSnapshotPaths) {
+    try {
+      const value = await handlers[`GET ${route}`](new URLSearchParams());
+      if (!Array.isArray(value?.items) || value.items.length === 0) throw new Error('Snapshot kosong');
+      await snapshots.put(route,new URLSearchParams(),value);
+      result[route] = true;
+    } catch { result[route] = false; }
+  }
+  return result;
+}
+
 export async function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   const local = !process.env.VERCEL && canWrite(req.socket?.remoteAddress);
@@ -672,11 +697,22 @@ export async function handleRequest(req, res) {
       await Promise.all(names.map(name => scheduler.run(name)));
       const expiredEvidence = await purgeExpiredEvidence();
       const states = scheduler.snapshot();
-      if (storageDriver() === 'mongo') await (await sharedMongoStorage()).put('scheduler_status','snapshot',states);
+      if (storageDriver() === 'mongo') {
+        const storage = await sharedMongoStorage();
+        await storage.put('scheduler_status','snapshot',states);
+        await refreshPublicMarketSnapshots(storage);
+      }
       return res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({ok:true,expiredEvidence,failed:Object.values(states).filter(state=>state.status==='gagal').length}));
     } catch { return res.writeHead(500, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Penjadwal gagal'})); }
   }
   if (['/api/access','/api/capabilities'].includes(url.pathname) && req.method === 'GET') return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ writable }));
+  if (process.env.VERCEL && req.method === 'GET' && marketSnapshotPaths.includes(url.pathname)) {
+    try {
+      const snapshot = await createMarketSnapshotStore(await sharedMongoStorage()).get(url.pathname,url.searchParams);
+      if (snapshot) return res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':snapshot.cacheControl}).end(JSON.stringify(snapshot.data));
+    } catch { /* Cache tidak tersedia, tidak memanggil sumber saat GET. */ }
+    return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
+  }
   if (mutatingMethod(req.method) && !writable && !(req.method === 'POST' && url.pathname === '/api/chat')) return res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ error: 'Mode baca-saja: hanya bisa menyimpan dari Mac utama.' }));
   const handler = routes[`${req.method} ${url.pathname}`];
   if (!handler && url.pathname.startsWith('/api/')) return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));
