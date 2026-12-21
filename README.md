@@ -136,6 +136,10 @@ Pengguna dapat menjalankan `node scripts/privacy-keygen.js` di Mac untuk membuat
 
 Konfigurasi menggunakan `STORAGE_DRIVER=mongo`, `MONGODB_URI`, `MONGODB_DB`, `ADMIN_TOKEN`, `CRON_SECRET`, `EVIDENCE_PUBLIC_KEY` dan `PSEUDONYM_KEY`; isi melalui pengaturan environment, bukan berkas publik. Gunakan `node scripts/mongo-init.js` untuk membuat koleksi dan indeks secara idempoten. `api/[...path].js` memakai router yang sama dengan server lokal dan `vercel.json` menyajikan hasil build SPA. Penulisan jarak jauh memerlukan token admin; token dapat dimasukkan melalui antarmuka dan disimpan pada sesi browser. Penyimpanan lokal tetap mode `file` secara bawaan.
 
+Permintaan tulis dari luar localhost dibatasi 30 kali per alamat per menit. `ADMIN_TOKEN` harus sedikitnya 16 byte agar pembatas berfungsi; alamat disimpan sebagai pseudonim berkunci, dengan TTL untuk pembersihan catatan. Pembatas menolak permintaan jika penyimpanan atau alamat tidak tersedia. Batas ini bukan pengganti autentikasi.
+
+Perkiraan kuota dapat dihitung dengan `node scripts/usage-estimate.js --month 2026-12 --visitor-get 100000 --cache-hit-percent 95 --post-requests 1000`. Model menggunakan asumsi jadwal dan waktu CPU yang dapat diubah melalui `--help`; hasil bukan pengukuran penggunaan sebenarnya dan tidak mencakup semua kuota atau retry.
+
 Vercel Hobby mendukung satu dispatcher harian (`GET /api/cron`, bearer `CRON_SECRET`); data lain diperbarui saat diminta dan hasil pasar tertentu memakai cache Mongo dengan TTL. Alternatifnya workflow GitHub Actions terjadwal dapat memanggil endpoint yang sama menggunakan rahasia `CRON_SECRET` dan alamat deployment; jadwal dapat tertunda. Pilih satu penjadwal agar tidak terjadi pekerjaan ganda. Jangan aktifkan atau deploy sebelum audit berkas publik, migrasi yang disetujui, dan uji privasi menyeluruh selesai.
 
 Penulisan migrasi saat ini dibatasi ke database uji. Sumber historis dan seluruh keluaran sosial masih memerlukan audit privasi sebelum aplikasi atau data dipublikasikan.
