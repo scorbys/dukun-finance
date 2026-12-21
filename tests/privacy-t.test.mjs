@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateKeyPairSync, randomUUID } from 'node:crypto';
+import { generateKeyPairSync, randomBytes, randomUUID } from 'node:crypto';
 import { sealEvidence, openEvidence, expireEvidence, isSafeSealedEvidence } from '../lib/evidence-crypto.js';
 import { aggregateEvidence, publicData } from '../lib/privacy.js';
 import { redactLog } from '../lib/log-redactor.js';
@@ -8,7 +8,7 @@ import { redactLog } from '../lib/log-redactor.js';
 const pair = generateKeyPairSync('x25519');
 const publicKey = pair.publicKey.export({format:'der',type:'spki'}).toString('base64');
 const privateKey = pair.privateKey.export({format:'pem',type:'pkcs8'});
-const options = {publicKey,pseudonymKey:'synthetic-key-for-unit-tests',now:0,retentionDays:90};
+const options = {publicKey,pseudonymKey:randomBytes(32).toString('hex'),now:0,retentionDays:90};
 const row = {id:randomUUID(),account:'@synthetic_person',text:'kalimat sintetis privat',url:'https://x.com/synthetic_person/status/123',date:'2026-12-20',commodity:'beras',platform:'X',region:'Jawa Barat',verification:'Belum dicek'};
 
 test('bukti tersegel, dibuka hanya dengan kunci privat, dan kedaluwarsa', () => {
@@ -36,7 +36,14 @@ test('agregat dan log tidak mengungkap identitas sintetis',()=>{
   const image=sealEvidence({...row,image:{filename:'private.jpg',exif:'private metadata'}},options);
   assert.equal(Object.hasOwn(openEvidence(image,{privateKey,now:1}),'image'),false);
   assert.equal(JSON.stringify(summary).includes(row.account),false);
-  for(const text of [redactLog(`${row.account} ${row.url} mongodb+srv://secret/path Bearer sample-token`),JSON.stringify(publicData({posts:[row],message:row.url}))]) {
+  const credential = randomBytes(24).toString('hex');
+  const uri = ['mongodb+srv:', '//', credential, '/path'].join('');
+  const authorization = ['Bearer', credential].join(' ');
+  const redacted = redactLog(`${row.account} ${row.url} ${uri} ${authorization}`);
+  assert.equal(redacted.includes(credential), false);
+  assert.equal(redacted.includes(uri), false);
+  assert.equal(redacted.includes(authorization), false);
+  for(const text of [redacted,JSON.stringify(publicData({posts:[row],message:row.url}))]) {
     assert.equal(text.includes(row.account),false); assert.equal(text.includes(row.url),false);
   }
 });

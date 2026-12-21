@@ -16,7 +16,7 @@ try {
   await mkdir(path.join(dir,'data'));
   await writeFile(path.join(dir,'data','citizen-evidence.json'),JSON.stringify([row]));
   await writeFile(path.join(dir,'data','watched-accounts.json'),JSON.stringify([{account:'@synthetic_watch'}]));
-  const env={...process.env,MONGODB_DB:'dukun_finance_test',MIGRATION_COLLECTION_PREFIX:prefix,EVIDENCE_PUBLIC_KEY:keys.publicKey.export({format:'der',type:'spki'}).toString('base64'),PSEUDONYM_KEY:'synthetic-only-key'};
+  const env={...process.env,MONGODB_DB:'dukun_finance_test',MIGRATION_COLLECTION_PREFIX:prefix,EVIDENCE_PUBLIC_KEY:keys.publicKey.export({format:'der',type:'spki'}).toString('base64'),PSEUDONYM_KEY:randomBytes(32).toString('hex')};
   const script=fileURLToPath(new URL('./migrate-to-mongo.js',import.meta.url));
   for(let i=0;i<2;i++) { const p=spawnSync(process.execPath,[script,'--write'],{cwd:dir,env,timeout:60000}); if(p.status!==0) throw new Error('Migrasi uji gagal'); }
   client=new MongoClient(process.env.MONGODB_URI); await client.connect();

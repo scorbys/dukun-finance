@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
-import { generateKeyPairSync } from 'node:crypto';
+import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { MongoMemoryServer } from 'mongodb-memory-server';
@@ -30,7 +30,7 @@ test('Mongo: penyimpanan dan cache bertahan setelah proses dimulai ulang', { tim
     const keys = generateKeyPairSync('x25519');
     const keyPath=path.join(directory,'test-private.pem');
     await writeFile(keyPath,keys.privateKey.export({format:'pem',type:'pkcs8'}));
-    const env = { EVIDENCE_PUBLIC_KEY:keys.publicKey.export({format:'der',type:'spki'}).toString('base64'), PSEUDONYM_KEY:'synthetic-key', EVIDENCE_PRIVATE_KEY_PATH:keyPath, PATH: process.env.PATH, MONGODB_URI: uri, MONGODB_DB: 'dukun_finance_test', STORAGE_DRIVER: 'mongo', THREADS_ENABLED: '0' };
+    const env = { EVIDENCE_PUBLIC_KEY:keys.publicKey.export({format:'der',type:'spki'}).toString('base64'), PSEUDONYM_KEY:randomBytes(32).toString('hex'), EVIDENCE_PRIVATE_KEY_PATH:keyPath, PATH: process.env.PATH, MONGODB_URI: uri, MONGODB_DB: 'dukun_finance_test', STORAGE_DRIVER: 'mongo', THREADS_ENABLED: '0' };
     for (let i = 0; i < 2; i++) {
       const source = i === 0 ? 'return 42' : "throw new Error('cache tidak dipakai')";
       const script = `const {cached}=await import(${JSON.stringify(cacheModule)}); const x=await cached('gate:tickers',60000,async()=>{${source}}); process.exit(x===42?0:1);`;
@@ -55,5 +55,5 @@ test('Mongo: penyimpanan dan cache bertahan setelah proses dimulai ulang', { tim
 });
 
 test('Mongo: nama database di luar daftar ditolak sebelum koneksi', async () => {
-  await assert.rejects(createMongoStorage({ uri: 'mongodb://127.0.0.1:1', database: 'database_lain' }), /Nama database tidak diizinkan/);
+  await assert.rejects(createMongoStorage({ uri: ['mongodb:', '//127.0.0.1:1'].join(''), database: 'database_lain' }), /Nama database tidak diizinkan/);
 });

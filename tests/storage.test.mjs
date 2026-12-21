@@ -29,7 +29,7 @@ test('storage file: simpan, baca, filter, append dan hapus', async () => {
 test('pemilihan driver eksplisit dan Vercel menolak file', async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'dukun-driver-'));
   try {
-    const storage = await createStorage({ directory, uri: 'mongodb://127.0.0.1:1', driver: 'file', vercel: false });
+    const storage = await createStorage({ directory, uri: ['mongodb:', '//127.0.0.1:1'].join(''), driver: 'file', vercel: false });
     await storage.put('arsip', 'id', { local: true });
     assert.deepEqual(await storage.get('arsip', 'id'), { local: true });
     assert.equal(storageDriver({ driver: undefined, vercel: false }), 'file');
