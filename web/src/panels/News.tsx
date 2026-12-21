@@ -72,7 +72,7 @@ export function ArticleList({ items }: { items: Article[] }) {
                   <div
                     className={`${muted} mt-1 flex flex-wrap items-center gap-x-2 gap-y-1`}
                   >
-                    <span>{item.source || "Media"}</span>{item.source?.startsWith('GDELT ·') && <a href="https://www.gdeltproject.org/" target="_blank" rel="noreferrer" className="underline">Data oleh GDELT Project</a>}{item.sourceType === "riset_investigasi" && <span className="rounded border border-blue-400 px-1 text-blue-500">Riset & investigasi · temuan bukan putusan resmi</span>}
+                    <span>Sumber: {item.source || "Media"}</span>{item.source?.startsWith('GDELT ·') && <a href="https://www.gdeltproject.org/" target="_blank" rel="noreferrer" className="underline">Data oleh GDELT Project</a>}{item.sourceType === "riset_investigasi" && <span className="rounded border border-blue-400 px-1 text-blue-500">Riset & investigasi · temuan bukan putusan resmi</span>}
                     {(item.food || hasSentiment) && <span className="rounded border border-current px-1">
                       {item.food ? (/\b(harga|pangan)\b/i.test(item.title) && /\b(naik|melonjak|melambung|mahal)\b/i.test(item.title) && !/\b(tak|tidak|belum|bukan)\s+(?:\w+\s+){0,2}(naik|melonjak|melambung|mahal)\b/i.test(item.title) ? 'Tekanan harga ▲' : 'Berita pangan') : <Sentiment score={item.sentiment!} />}
                     </span>}

@@ -49,9 +49,20 @@ test('penerbit baru tetap dibatasi domain artikel aslinya', () => {
   const items = [
     {source:'ANTARA',title:'Kondisi ekonomi nasional',link:'https://www.antaranews.com/berita/123/ekonomi',publishedAt:at},
     {source:'Project Multatuli',title:'Ekonomi dan warga',link:'https://projectmultatuli.org/ekonomi/',publishedAt:at},
-    {source:'detik.com',title:'Ekonomi Indonesia',link:'https://news.detik.com/berita/d-123/topik',publishedAt:at},
+    {source:'detikcom',title:'Ekonomi Indonesia',link:'https://news.detik.com/berita/d-123/topik',publishedAt:at},
     {source:'Republika',title:'Ekonomi nasional',link:'https://ekonomi.republika.co.id/berita/123',publishedAt:at},
   ];
-  assert.equal(sanitizePublicNews({items}).items.length,1);
+  assert.equal(sanitizePublicNews({items}).items.length,4);
   assert.equal(sanitizePublicNews({items:[{...items[0],link:'https://news.google.com/articles/123'}]}).items.length,0);
+});
+
+test('sembilan sumber yang disetujui memakai tautan langsung dan nama penerbit', async () => {
+  const result = await fetchPublicNews({fetchImpl:async url => {
+    const source = PUBLIC_NEWS_FEEDS.find(entry => entry.feed === url);
+    return feed(rss(item('Kabar ekonomi nasional',`https://${source.hosts[0]}/berita/123`)));
+  }});
+  assert.equal(result.items.length,9);
+  assert.deepEqual(new Set(result.items.map(row => row.source)),new Set(PUBLIC_NEWS_FEEDS.map(source => source.source)));
+  assert.ok(result.items.every(row => Object.keys(row).sort().join(',') === 'link,publishedAt,source,title'));
+  assert.ok(result.items.some(row => row.source === 'detikcom' && row.link.startsWith('https://news.detik.com/')));
 });
