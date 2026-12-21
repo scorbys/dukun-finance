@@ -649,7 +649,7 @@ export async function handleRequest(req, res) {
   if (!local && url.pathname === '/api/watched-accounts') return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));
   // Statistik sosial dan radar dapat mengungkap kelompok kecil melalui selisih.
   // Tahan respons jarak jauh sampai agregasi berbasis aktor dan asal data tersedia.
-  if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto', '/api/news/search', '/api/news/item', '/api/news/framing-text', '/api/news/market-events', '/api/news/market-study'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
+  if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto', '/api/scenario-forecasts', '/api/scenario-forecasts/indicators', '/api/news', '/api/news/search', '/api/news/item', '/api/news/framing-text', '/api/news/market-events', '/api/news/market-study'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
     return res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Layanan sementara tidak tersedia selama pembaruan privasi.'}));
   }
   if (url.pathname === '/api/cron' && req.method === 'GET') {
