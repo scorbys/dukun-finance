@@ -10,6 +10,7 @@
     "dev:web": "vite",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint web/src",
+    "predeploy-check": "node scripts/predeploy-check.js",
     "format": "prettier --write web/src"
   },
   "engines": {
