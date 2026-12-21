@@ -2,6 +2,10 @@
 
 Dashboard pasar, ekonomi, pangan, berita dan percakapan publik Indonesia dengan prediksi statistik dan Tanya Dukun. **Bukan rekomendasi investasi.** Harga dan model dapat salah; aplikasi tidak membuka atau mengeksekusi order.
 
+![Tampilan Ringkasan Dukun Finance](docs/screenshots/ringkasan.png)
+
+*Ringkasan: ticker pasar, makro ringkas, riwayat IHSG, berita berdampak, dan rapor proyeksi.*
+
 ## Menjalankan secara lokal
 
 Butuh Node.js 20.12 atau lebih baru dan npm.
@@ -28,9 +32,13 @@ Menampilkan harga bahan pokok, histori tersedia dan simulasi KPR dengan harga ru
 
 ### Dapur / Bahan Pokok
 
+![Dapur: peringatan pangan dan tabel harga bahan pokok per kategori](docs/screenshots/dapur.png)
+
 Menampilkan harga per komoditas, wilayah dan tingkat pasar, pembanding provinsi, kisaran historis, konteks harga wajar dan keluhan warga; SIMPASAR Cianjur dipisahkan dari data nasional. Endpoint: `GET /api/pangan`, `/api/pangan/provinces`, `/api/pangan/cities`, `/api/pangan/compare`, `/api/pangan/fair`, `/api/pangan/regional` dan `/api/citizen-evidence`. Sumber Bapanas, SIMPASAR dan arsip yang ditambahkan pengguna; tugas harga nasional dan daerah berjalan tiap jam. Cakupan wilayah dan tanggal tidak selalu sama; kisaran bukan harga resmi dan keluhan bukan bukti sebab-akibat.
 
 ### Pasar Saham, IHSG dan sektor
+
+![IHSG: grafik penutupan dengan pilihan rentang, indikator, dan pita proyeksi](docs/screenshots/ihsg.png)
 
 Menampilkan daftar dan snapshot saham BEI, kinerja sektor, grafik dan konteks IHSG, pola, proyeksi serta pemindaian sinyal LONG dengan ukuran lot. Endpoint: `GET /api/stocks/list`, `/api/stocks/snapshot`, `/api/stocks/sectors`, `/api/stocks/pattern-history`, `/api/ihsg/chart`, `/api/ihsg/context`, `/api/predict/stock`, `/api/stocks/signals/scan` dan `/api/stocks/signals/analyze`. Sumber utama Pasardana, dengan sumber riwayat dan cadangan yang tersedia. Snapshot dijadwalkan tiap 10 menit saat pasar buka; analisis dihitung saat diminta. Cakupan Danantara dan BUMN terbatas; pola mirip gorengan adalah penyaring eksploratif, bukan tuduhan. Beberapa indikator bergantung pada histori snapshot yang terkumpul.
 
@@ -40,9 +48,13 @@ Menampilkan harga dan konteks komoditas serta kaitan indikatif dengan emiten Ind
 
 ### Kripto & Futures
 
+![Sinyal Futures: rezim pasar BTC, setup terpilih, dan kandidat dengan keyakinan uji balik](docs/screenshots/futures.png)
+
 Menampilkan pasar dan gelembung kripto, proyeksi, serta setup perpetual USDT: arah, entry, stop loss, target, ukuran posisi, batas leverage, uji balik dan rencana alternatif. Endpoint: `GET /api/crypto/markets`, `/api/crypto/bubbles`, `/api/predict/crypto`, `/api/futures/scan` dan `/api/futures/analyze`. Sumber CoinGecko dan API publik Gate.io; tugas pasar kripto dan ticker futures berjalan tiap 3 menit. Grafik memakai widget resmi TradingView tanpa crawl. Kuota, latensi, likuiditas, pendanaan dan perubahan pasar dapat membuat setup tidak berlaku; leverage memperbesar kerugian.
 
 ### Ekonomi & kebijakan
+
+![Makro: suku bunga, yield, rupiah, dan likuiditas beserta periode serta sumbernya](docs/screenshots/makro.png)
 
 Menampilkan makro, kurs dan histori, JISDOR, yield, kebijakan dan pidato, anggaran dan lembaga, narasi pemerintah dibanding data, serta konteks Kopdes. Endpoint: `GET /api/macro`, `/api/forex/rates`, `/api/forex/history`, `/api/predict/forex`, `/api/jisdor`, `/api/policy/feed`, `/api/policy/market-study` dan `/api/bps/domains`. Sumber meliputi Bank Indonesia, Frankfurter/ECB, ExchangeRate-API, FRED/Treasury dan katalog yang dikurasi. JISDOR diperiksa tiap jam dan tugas makro harian; sumber mengikuti jadwal penerbit masing-masing. Kurs ECB adalah referensi harian; nilai kurasi dan cakupan Kopdes dapat belum lengkap atau usang.
 
@@ -52,9 +64,13 @@ Menampilkan kandidat insiden dan pemantauan berita yang berkaitan dengan aparat 
 
 ### Skenario & radar harian
 
+![Skenario: radar isu ramai 24 jam dengan pembanding media](docs/screenshots/skenario.png)
+
 Menampilkan snapshot peluang, kriteria penyelesaian, indikator, observasi, hasil bersumber dan penilaian Brier; radar mengumpulkan pembanding dan kandidat isu. Endpoint: `GET /api/scenario-forecasts`, `/api/scenario-forecasts/indicators`, `/api/issue-radar`; perubahan melalui endpoint `POST /api/scenario-forecasts`, `/observe`, `/resolve` dan `/api/issue-radar/refresh`, `/candidate`, `/approve`. Radar diperiksa tiap jam dan diperbarui sekali per hari setelah 06.00 WIB jika proses aktif; sumber indikator mengikuti cache masing-masing. Kandidat tidak otomatis mengubah peluang terkunci; penilaian bergantung pada kriteria objektif, data dan tinjauan manusia.
 
 ### Berita & Dampak / Peristiwa
+
+![Peristiwa: peta rambatan dari pernyataan ke bukti terukur, pernyataan resmi, dan analisis media](docs/screenshots/peristiwa.png)
 
 Menampilkan feed dan pencarian, detail berita, dampak indikatif, peristiwa terjadwal, studi pasar dan pembingkaian media. Endpoint: `GET /api/news`, `/api/news/search`, `/api/news/item`, `/api/news/impact`, `/api/news/framing-text`, `/api/news/market-events`, `/api/news/market-study`, `/api/events` dan `/api/events/market-study`. Sumber RSS penerbit, Google News dan histori pasar; berita dijadwalkan tiap 10 menit, studi dihitung saat diminta. Artikel hanya diperiksa jika izin akses dan robots memungkinkan. Studi peristiwa menunjukkan asosiasi, bukan sebab-akibat; peristiwa masa depan belum memiliki observasi sesudahnya.
 
