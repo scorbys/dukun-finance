@@ -122,6 +122,9 @@ function PanelLoading() {
 }
 
 export default function App() {
+  const hostname = location.hostname.toLowerCase();
+  const isLocalhost = hostname === "localhost" || hostname.endsWith(".localhost") || /^127(?:\.\d{1,3}){3}$/.test(hostname) || hostname === "::1" || hostname === "[::1]";
+  const showSessionToken = !isLocalhost && Boolean(sessionStorage.getItem("admin-token"));
   useEffect(() => { document.documentElement.dataset.writeAccess = "readonly"; fetch("/api/access").then(r => r.ok ? r.json() : null).then(data => { if (data?.writable === true) document.documentElement.dataset.writeAccess = "write"; }).catch(() => {}); }, []);
   const [detail, setDetail] = useState(currentDetail);
   const [saving, setSaving] = useState(() => location.hash.startsWith("#simpan?"));
@@ -228,7 +231,7 @@ export default function App() {
       />
       <main>
         <div data-readonly-only role="status" className="border-b border-[var(--line-hair)] bg-[var(--bg-raised)] px-4 py-2 text-sm">Mode baca-saja. <button type="button" className="underline" onClick={() => { const token = prompt("Token pengelola (berlaku untuk tab ini):"); if (token) { sessionStorage.setItem("admin-token", token); location.reload(); } }}>Masukkan token</button></div>
-        <button type="button" className="absolute right-3 top-2 z-10 text-xs underline" onClick={() => { sessionStorage.removeItem("admin-token"); location.reload(); }}>Hapus token sesi</button>
+        {showSessionToken && <div className="border-b border-[var(--line-hair)] bg-[var(--bg-raised)] px-4 py-2 text-right text-sm"><button type="button" className="underline" onClick={() => { sessionStorage.removeItem("admin-token"); location.reload(); }}>Hapus token sesi</button></div>}
         <Topbar
           title={uiDemo ? "Komponen UI" : [selected.group.label, selected.item?.label === selected.group.label ? undefined : selected.item?.label, (detail?.kind === "berita" ? "Detail berita" : detail?.symbol)].filter(Boolean).join(" / ")}
           now={now}
