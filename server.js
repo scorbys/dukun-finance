@@ -7,6 +7,7 @@ import { canWrite, mutatingMethod } from "./lib/access.js";
 import { publicData, publicMarketData } from "./lib/privacy.js";
 import { createRateLimiter } from "./lib/rate-limit.js";
 import { createPublicSnapshotStore } from "./lib/public-snapshot.js";
+import { loadPublicCurated, sanitizePublicCurated, curatedProjectionReport } from "./lib/public-curated.js";
 import { timingSafeEqual } from "node:crypto";
 import {storageDriver, sharedMongoStorage, createFileStorage} from "./lib/storage/index.js";
 import { listCivicIncidents } from "./lib/civic-incidents.js";
@@ -642,6 +643,13 @@ async function serveStatic(urlPath, res) {
 
 const rateFileStorage = createFileStorage();
 const marketSnapshotPaths = ['/api/macro', '/api/stocks/snapshot'];
+const curatedSnapshotPath = '/api/curated-snapshot';
+export function createCuratedSnapshotStore(storage) {
+  return createPublicSnapshotStore({storage,routes:{[curatedSnapshotPath]:{maxAgeSeconds:3600,staleSeconds:86400,sanitize:sanitizePublicCurated}}});
+}
+export async function refreshCuratedSnapshot(storage) {
+  return createCuratedSnapshotStore(storage).put(curatedSnapshotPath,new URLSearchParams(),await loadPublicCurated());
+}
 export function createMarketSnapshotStore(storage) {
   return createPublicSnapshotStore({storage,routes:Object.fromEntries(marketSnapshotPaths.map(route => [route, {
     maxAgeSeconds:route === '/api/macro' ? 3600 : 900,
@@ -665,7 +673,7 @@ export async function refreshPublicMarketSnapshots(storage, handlers = routes) {
   return result;
 }
 
-export async function handleRequest(req, res) {
+export async function handleRequest(req, res, { snapshotStorage } = {}) {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   const local = !process.env.VERCEL && canWrite(req.socket?.remoteAddress);
   const supplied = String(req.headers['x-admin-token'] || '');
@@ -686,19 +694,20 @@ export async function handleRequest(req, res) {
   if (!local && url.pathname === '/api/watched-accounts') return res.writeHead(404, {'Content-Type':'application/json'}).end(JSON.stringify({error:'Tidak ditemukan'}));
   // Statistik sosial dan radar dapat mengungkap kelompok kecil melalui selisih.
   // Tahan respons jarak jauh sampai agregasi berbasis aktor dan asal data tersedia.
-  if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto', '/api/scenario-forecasts', '/api/scenario-forecasts/indicators', '/api/news', '/api/news/search', '/api/news/item', '/api/news/framing-text', '/api/news/market-events', '/api/news/market-study'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
+  if (!local && (['/api/social', '/api/social/import', '/api/chat', '/api/issue-radar', '/api/predict/stock', '/api/predict/crypto', '/api/scenario-forecasts/indicators', '/api/news', '/api/news/search', '/api/news/item', '/api/news/framing-text', '/api/news/market-events', '/api/news/market-study'].includes(url.pathname) || url.pathname.startsWith('/api/issue-radar/'))) {
     return res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Layanan sementara tidak tersedia selama pembaruan privasi.'}));
   }
   if (url.pathname === '/api/cron' && req.method === 'GET') {
     const expected = String(process.env.CRON_SECRET || ''), received = String(req.headers.authorization || '').replace(/^Bearer /, '');
     if (!expected || Buffer.byteLength(expected) !== Buffer.byteLength(received) || !timingSafeEqual(Buffer.from(expected),Buffer.from(received))) return res.writeHead(401, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Tidak diizinkan'}));
     try {
+      const storage = storageDriver() === 'mongo' ? await sharedMongoStorage() : null;
+      if (storage) await refreshCuratedSnapshot(storage);
       const names = Object.keys(scheduler.snapshot());
       await Promise.all(names.map(name => scheduler.run(name)));
       const expiredEvidence = await purgeExpiredEvidence();
       const states = scheduler.snapshot();
-      if (storageDriver() === 'mongo') {
-        const storage = await sharedMongoStorage();
+      if (storage) {
         await storage.put('scheduler_status','snapshot',states);
         await refreshPublicMarketSnapshots(storage);
       }
@@ -706,6 +715,23 @@ export async function handleRequest(req, res) {
     } catch { return res.writeHead(500, {'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify({error:'Penjadwal gagal'})); }
   }
   if (['/api/access','/api/capabilities'].includes(url.pathname) && req.method === 'GET') return res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }).end(JSON.stringify({ writable }));
+  if (!local && req.method === 'GET' && ['/api/scenario-forecasts','/api/projection-report'].includes(url.pathname)) {
+    try {
+      const storage = snapshotStorage || await sharedMongoStorage();
+      const snapshot = await createCuratedSnapshotStore(storage).get(curatedSnapshotPath);
+      if (snapshot) {
+        let data = snapshot.data.scenarios;
+        if (url.pathname === '/api/projection-report') {
+          const kind = url.searchParams.get('kind'), raw = url.searchParams.get('key') || '';
+          if ([...url.searchParams.keys()].some(k => !['kind','key'].includes(k)) || url.searchParams.getAll('kind').length !== 1 || url.searchParams.getAll('key').length !== 1) return res.writeHead(400, {'Cache-Control':'no-store'}).end();
+          data = curatedProjectionReport(snapshot.data,kind,kind === 'crypto' ? raw : raw.toUpperCase());
+          if (!data) return res.writeHead(404, {'Cache-Control':'no-store'}).end();
+        } else if (url.search) return res.writeHead(400, {'Cache-Control':'no-store'}).end();
+        return res.writeHead(200, {'Content-Type':'application/json; charset=utf-8','Cache-Control':snapshot.cacheControl}).end(JSON.stringify(data));
+      }
+    } catch { /* Data belum tersedia atau belum lolos audit. */ }
+    return res.writeHead(503, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}).end(JSON.stringify({error:'Data sementara belum tersedia'}));
+  }
   if (process.env.VERCEL && req.method === 'GET' && marketSnapshotPaths.includes(url.pathname)) {
     try {
       const snapshot = await createMarketSnapshotStore(await sharedMongoStorage()).get(url.pathname,url.searchParams);
